@@ -44,11 +44,10 @@
   .login-btn:active { background: #263038; }
   .error-text { color: #d87070; font-size: 12px; margin-top: 10px; text-align: center; font-family: monospace; display: none; }
 
-  /* ====== 过渡动画层（带特殊UI） ====== */
+  /* ====== 过渡动画层 ====== */
   #welcome-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0c0e; z-index: 10000; display: none; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease; padding: 20px; text-align: center; }
   .welcome-text { color: #8ab0c8; font-size: 18px; letter-spacing: 2px; font-family: monospace; text-align: center; line-height: 1.8; }
   
-  /* 铁拳图标 */
   .fist-icon { display: none; font-size: 80px; color: #fff; text-shadow: 0 0 20px #fff; margin-bottom: 20px; }
 
   /* ====== 主界面 ====== */
@@ -78,11 +77,10 @@
   .level-mid { background: #5a4a1a; color: #f0d080; border: 1px solid #8a6a2a; }
   .level-high { background: #5a1a1a; color: #f08080; border: 1px solid #8a2a2a; }
 
-  /* 无权限提示 */
   .denied-box { background: #2a1414; border: 1px solid #6a2a2a; color: #f08080; padding: 20px; text-align: center; border-radius: 5px; font-family: monospace; letter-spacing: 2px; margin-top: 20px; }
   
   /* ====== 特殊主题样式 ====== */
-  /* 红色叛逃者主题 */
+  /* 红色潜入者/叛逃者主题 */
   body.theme-renegade { background: #1a0505; color: #ffb8b8; }
   body.theme-renegade .top-header { border-bottom: 2px solid #8a1a1a; background: #2a0505; }
   body.theme-renegade .nav-bar { background: #2a0505; border-bottom: 1px solid #5a1010; }
@@ -205,14 +203,17 @@
 </div>
 
 <script>
-  // ====== 账号数据库（已加入 TY-0001） ======
-  const validNormalIDs = [
-    "LASSC-QC-0001", 
-    "LASSC-HQ-0001", 
-    "LASSC-HZ-0001", 
-    "LASSC-HQ-0002",
-    "LASSC-TY-0001" // 新加的账号
-  ];
+  // ====== 数据库 ======
+  // 拥有高权限的长官（带专属欢迎语）
+  const highRankIDs = {
+    "LASSC-QC-0001": "欢迎您的到来，圣女大人",
+    "LASSC-HQ-0001": "欢迎您后勤部长，愿人类长存",
+    "LASSC-HZ-0001": "欢迎您会长大人",
+    "LASSC-HQ-0002": "欢迎您副后勤部长"
+  };
+  // 普通干员
+  const normalStaffIDs = ["LASSC-TY-0001"];
+  
   let currentUserID = "";
 
   const progressBar = document.getElementById('progress-bar');
@@ -322,7 +323,15 @@
       badgeText = "平等委员会";
       stayTime = 4500;
 
-    // 3. 至高会彩蛋
+    // 3. 潜入者彩蛋 (ZWS)
+    } else if (input === "ZWS-1111") {
+      isValid = true; specialTheme = "theme-renegade"; // 沿用红色主题
+      welcomeScreen.style.background = "#3a0505"; welcomeMsg.style.color = "#ff6060";
+      welcomeContent = `潜入者……<br><br>看来你已经找到主的圣物了。<br>把它带回来……`;
+      badgeText = "潜入者";
+      stayTime = 4500;
+
+    // 4. 至高会彩蛋 (ZGH-QJ)
     } else if (input === "ZGH-QJ-0001") {
       isValid = true; specialTheme = "theme-none"; 
       welcomeScreen.style.background = "#051020"; welcomeMsg.style.color = "#8ab0c8";
@@ -331,11 +340,27 @@
       badgeText = "至高特工";
       stayTime = 4500;
 
-    // 4. 正常长官账号
-    } else if (validNormalIDs.includes(input)) {
+    // 5. 至高会增援彩蛋 (ZGH-YB)
+    } else if (input === "ZGH-YB-0002") {
+      isValid = true; specialTheme = "theme-none";
+      welcomeScreen.style.background = "#051020"; welcomeMsg.style.color = "#8ab0c8";
+      fistIcon.style.display = "block";
+      welcomeContent = `看来协会那帮家伙搞砸了！<br>他们没有控制住局势！<br>启动这座设施的核弹！<br>启动爆炸之后我们会在爆炸之前使用传送将你们带回来！<br>务必完成任务！`;
+      badgeText = "潜入者小队";
+      stayTime = 5500; // 给多留点时间看字
+
+    // 6. 高权限长官账号
+    } else if (highRankIDs[input]) {
       isValid = true; specialTheme = "";
       welcomeScreen.style.background = "#0a0c0e"; welcomeMsg.style.color = "#8ab0c8";
-      welcomeContent = `账号 ${input}<br><br>欢迎您，长官。`;
+      welcomeContent = `账号 ${input}<br><br>${highRankIDs[input]}`;
+      badgeText = input;
+
+    // 7. 普通干员
+    } else if (normalStaffIDs.includes(input)) {
+      isValid = true; specialTheme = "";
+      welcomeScreen.style.background = "#0a0c0e"; welcomeMsg.style.color = "#8ab0c8";
+      welcomeContent = `干员，欢迎您。`;
       badgeText = input;
 
     } else {
@@ -374,12 +399,13 @@
   // 设置主界面信息
   function setupMainInterface(rawID, themeClass) {
     document.body.className = "";
-    if (themeClass) document.body.classList.add(themeClass);
+    if (themeClass && themeClass !== "") document.body.classList.add(themeClass);
 
     document.getElementById('user-badge').innerText = currentUserID;
 
     const classifiedDiv = document.getElementById('classified-content');
-    const isAuthorized = validNormalIDs.includes(rawID);
+    // 只有拥有高权限的长官才能看
+    const isAuthorized = highRankIDs[rawID] !== undefined; 
 
     if (isAuthorized) {
       classifiedDiv.innerHTML = `
