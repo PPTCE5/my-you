@@ -50,6 +50,18 @@
   
   .fist-icon { display: none; font-size: 80px; color: #fff; text-shadow: 0 0 20px #fff; margin-bottom: 20px; }
 
+  /* 梵蒂冈国旗CSS图案（默认隐藏） */
+  .vatican-flag {
+    display: none; width: 120px; height: 80px; border: 1px solid #ccc;
+    background: linear-gradient(to right, #fcd116 50%, #ffffff 50%);
+    position: relative; margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  }
+  .vatican-flag::after {
+    content: '✟'; position: absolute; top: 50%; left: 75%; transform: translate(-50%, -50%);
+    color: #999; font-size: 30px;
+  }
+
   /* ====== 主界面 ====== */
   #main-content { display: none; opacity: 0; transition: opacity 0.8s ease; min-height: 100vh; }
   .top-header { background: #14181c; padding: 20px 15px 15px; border-bottom: 2px solid #4a6a80; display: flex; justify-content: space-between; align-items: center; transition: border 0.5s; }
@@ -80,7 +92,7 @@
   .denied-box { background: #2a1414; border: 1px solid #6a2a2a; color: #f08080; padding: 20px; text-align: center; border-radius: 5px; font-family: monospace; letter-spacing: 2px; margin-top: 20px; }
   
   /* ====== 特殊主题样式 ====== */
-  /* 红色潜入者/叛逃者主题 */
+  /* 红色入侵者/叛逃者主题 */
   body.theme-renegade { background: #1a0505; color: #ffb8b8; }
   body.theme-renegade .top-header { border-bottom: 2px solid #8a1a1a; background: #2a0505; }
   body.theme-renegade .nav-bar { background: #2a0505; border-bottom: 1px solid #5a1010; }
@@ -139,6 +151,7 @@
 <!-- ====== 过渡动画层 ====== -->
 <div id="welcome-screen">
   <div class="fist-icon" id="fist-icon">✊</div>
+  <div class="vatican-flag" id="vatican-flag"></div>
   <div class="welcome-text" id="welcome-msg"></div>
 </div>
 
@@ -204,14 +217,12 @@
 
 <script>
   // ====== 数据库 ======
-  // 拥有高权限的长官（带专属欢迎语）
   const highRankIDs = {
     "LASSC-QC-0001": "欢迎您的到来，圣女大人",
     "LASSC-HQ-0001": "欢迎您后勤部长，愿人类长存",
     "LASSC-HZ-0001": "欢迎您会长大人",
     "LASSC-HQ-0002": "欢迎您副后勤部长"
   };
-  // 普通干员
   const normalStaffIDs = ["LASSC-TY-0001"];
   
   let currentUserID = "";
@@ -300,12 +311,17 @@
     const welcomeScreen = document.getElementById('welcome-screen');
     const welcomeMsg = document.getElementById('welcome-msg');
     const fistIcon = document.getElementById('fist-icon');
+    const vaticanFlag = document.getElementById('vatican-flag');
 
     let isValid = false;
     let specialTheme = "";
     let welcomeContent = "";
     let badgeText = input;
     let stayTime = 2500;
+
+    // 关键：每次验证前，强制清空所有特殊符号的显示！
+    fistIcon.style.display = "none";
+    vaticanFlag.style.display = "none";
 
     // 1. 叛逃者彩蛋
     if (input === "LASSC-RG-0001") {
@@ -325,7 +341,7 @@
 
     // 3. 潜入者彩蛋 (ZWS)
     } else if (input === "ZWS-1111") {
-      isValid = true; specialTheme = "theme-renegade"; // 沿用红色主题
+      isValid = true; specialTheme = "theme-renegade"; 
       welcomeScreen.style.background = "#3a0505"; welcomeMsg.style.color = "#ff6060";
       welcomeContent = `潜入者……<br><br>看来你已经找到主的圣物了。<br>把它带回来……`;
       badgeText = "潜入者";
@@ -347,16 +363,33 @@
       fistIcon.style.display = "block";
       welcomeContent = `看来协会那帮家伙搞砸了！<br>他们没有控制住局势！<br>启动这座设施的核弹！<br>启动爆炸之后我们会在爆炸之前使用传送将你们带回来！<br>务必完成任务！`;
       badgeText = "潜入者小队";
-      stayTime = 5500; // 给多留点时间看字
+      stayTime = 5500; 
 
-    // 6. 高权限长官账号
+    // 6. 入侵者彩蛋 (HJMTG-079)
+    } else if (input === "HJMTG-079") {
+      isValid = true; specialTheme = "theme-renegade"; 
+      welcomeScreen.style.background = "#3a0505"; welcomeMsg.style.color = "#ff6060";
+      welcomeContent = `入侵者？你是怎么进来的？<br>停止你的行为。<br>正在定位你的位置……`;
+      badgeText = "入侵者";
+      stayTime = 4000;
+
+    // 7. 梵蒂冈圣座姊妹彩蛋 (GMTG-122) —— 唯一显示国旗的地方
+    } else if (input === "GMTG-122") {
+      isValid = true; specialTheme = "theme-none"; 
+      welcomeScreen.style.background = "#ebd173"; welcomeMsg.style.color = "#fff";
+      vaticanFlag.style.display = "block"; // 只在圣女这里出现
+      welcomeContent = `哦，我们亲爱的姊妹，<br>你终于选择回到正确的地方了吗？<br>那么亲爱的姊妹，请把您所知道的倾诉给我们吧，<br>我们会引领您回到正确的道路，<br>并且把您以前的同党也一起引领回来，<br>让我们为了主的世界而努力吧。`;
+      badgeText = "圣座姊妹";
+      stayTime = 7000; 
+
+    // 8. 高权限长官账号
     } else if (highRankIDs[input]) {
       isValid = true; specialTheme = "";
       welcomeScreen.style.background = "#0a0c0e"; welcomeMsg.style.color = "#8ab0c8";
       welcomeContent = `账号 ${input}<br><br>${highRankIDs[input]}`;
       badgeText = input;
 
-    // 7. 普通干员
+    // 9. 普通干员
     } else if (normalStaffIDs.includes(input)) {
       isValid = true; specialTheme = "";
       welcomeScreen.style.background = "#0a0c0e"; welcomeMsg.style.color = "#8ab0c8";
@@ -385,7 +418,7 @@
           welcomeScreen.style.opacity = '0';
           setTimeout(() => {
             welcomeScreen.style.display = 'none';
-            fistIcon.style.display = "none";
+            
             document.getElementById('main-content').style.display = 'block';
             setTimeout(() => { document.getElementById('main-content').style.opacity = '1'; }, 50);
             
@@ -404,7 +437,6 @@
     document.getElementById('user-badge').innerText = currentUserID;
 
     const classifiedDiv = document.getElementById('classified-content');
-    // 只有拥有高权限的长官才能看
     const isAuthorized = highRankIDs[rawID] !== undefined; 
 
     if (isAuthorized) {
