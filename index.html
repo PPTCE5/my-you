@@ -6,101 +6,131 @@
 <title>LACC - 国际常理保护协会</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #f4f0ea; color: #333; font-family: "Songti SC", "SimSun", serif; line-height: 1.6; }
+  body { background: #14181c; color: #b8c2cc; font-family: "Songti SC", "SimSun", serif; line-height: 1.6; overflow-x: hidden; }
 
-  /* ====== 指纹扫描验证层 ====== */
+  /* ====== 身份验证层（深蓝背景） ====== */
   #auth-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0c0e; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease; }
-  .auth-title { color: #8ab0c8; font-size: 16px; letter-spacing: 2px; margin-bottom: 10px; text-align: center; }
-  .auth-desc { color: #4a6a80; font-size: 12px; margin-bottom: 30px; text-align: center; font-family: monospace; }
+  .auth-box { width: 100%; max-width: 400px; text-align: center; padding: 20px; }
+  .auth-title { color: #8ab0c8; font-size: 16px; letter-spacing: 2px; margin-bottom: 20px; text-shadow: 0 0 10px rgba(138, 176, 200, 0.5); }
   
+  /* 第一阶段：终端加载文字 */
+  .terminal-text { font-size: 13px; color: #6a8a9a; text-align: left; height: 100px; margin-bottom: 20px; font-family: monospace; }
+  .terminal-text div { margin-bottom: 5px; opacity: 0; animation: fadeInText 0.1s forwards; }
+  .terminal-text div:nth-child(1) { animation-delay: 0.2s; }
+  .terminal-text div:nth-child(2) { animation-delay: 0.6s; }
+  .terminal-text div:nth-child(3) { animation-delay: 1.0s; }
+  .terminal-text div:nth-child(4) { animation-delay: 1.4s; }
+  @keyframes fadeInText { to { opacity: 1; } }
+
+  /* 第一阶段：加载进度条 */
+  .progress-container { width: 100%; height: 4px; background: #1a2026; border: 1px solid #2e3a44; margin-bottom: 30px; border-radius: 2px; overflow: hidden; }
+  #progress-bar { width: 0%; height: 100%; background: #8ab0c8; box-shadow: 0 0 10px #8ab0c8; transition: width 0.1s linear; }
+
+  /* 第二阶段：指纹扫描 */
+  #verify-action { display: none; opacity: 0; transition: opacity 0.5s ease; }
   .fingerprint-container {
-    width: 140px; height: 140px; border-radius: 50%; border: 2px dashed #2e3a44;
+    width: 120px; height: 120px; border-radius: 50%; border: 2px dashed #2e3a44;
     display: flex; justify-content: center; align-items: center; position: relative;
     cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; transition: 0.3s;
+    margin: 0 auto;
   }
   .fingerprint-container.scanning { border-color: #8ab0c8; box-shadow: 0 0 20px rgba(138, 176, 200, 0.3); background: radial-gradient(circle, rgba(138,176,200,0.1) 0%, rgba(10,12,14,0) 70%); }
   .fingerprint-container.success { border-color: #4caf50; box-shadow: 0 0 30px rgba(76, 175, 80, 0.5); background: radial-gradient(circle, rgba(76,175,80,0.2) 0%, rgba(10,12,14,0) 70%); }
   
-  .fingerprint-svg { width: 80px; height: 80px; fill: #2e3a44; transition: 0.3s; }
+  .fingerprint-svg { width: 60px; height: 60px; fill: #2e3a44; transition: 0.3s; }
   .fingerprint-container.scanning .fingerprint-svg { fill: #8ab0c8; }
   .fingerprint-container.success .fingerprint-svg { fill: #4caf50; }
   
-  .progress-ring { position: absolute; top: -2px; left: -2px; width: 140px; height: 140px; transform: rotate(-90deg); pointer-events: none; }
-  .progress-ring__circle { stroke-dasharray: 439.8; stroke-dashoffset: 439.8; stroke: #8ab0c8; stroke-width: 4; fill: transparent; transition: stroke-dashoffset 0.1s linear, stroke 0.3s; }
+  .progress-ring { position: absolute; top: -2px; left: -2px; width: 120px; height: 120px; transform: rotate(-90deg); pointer-events: none; }
+  .progress-ring__circle { stroke-dasharray: 364; stroke-dashoffset: 364; stroke: #8ab0c8; stroke-width: 4; fill: transparent; transition: stroke-dashoffset 0.1s linear, stroke 0.3s; }
   .fingerprint-container.success .progress-ring__circle { stroke: #4caf50; }
 
-  /* ====== 主界面 ====== */
-  #main-content { display: none; opacity: 0; transition: opacity 0.8s ease; }
+  /* ====== 主界面（深蓝风格） ====== */
+  #main-content { display: none; opacity: 0; transition: opacity 0.8s ease; min-height: 100vh; }
   
-  /* 顶部黑底标题 */
-  .top-header { background: #222; padding: 25px 15px 15px; text-align: center; border-bottom: 2px solid #5a1a1a; }
-  .top-header h1 { font-size: 22px; letter-spacing: 3px; font-weight: normal; color: #eee; }
+  .top-header { background: #14181c; padding: 25px 15px 15px; text-align: center; border-bottom: 2px solid #4a6a80; }
+  .top-header h1 { font-size: 22px; letter-spacing: 3px; font-weight: normal; color: #d0d8e0; }
   
-  /* 导航栏 (只有两项) */
-  .nav-bar { background: #333; display: flex; border-bottom: 1px solid #111; position: sticky; top: 0; z-index: 100; }
-  .nav-item { flex: 1; text-align: center; padding: 12px 0; color: #ccc; font-size: 15px; cursor: pointer; border-right: 1px solid #222; transition: 0.2s; }
+  .nav-bar { background: #1a2026; display: flex; border-bottom: 1px solid #2e3a44; position: sticky; top: 0; z-index: 100; }
+  .nav-item { flex: 1; text-align: center; padding: 12px 0; color: #6a7a88; font-size: 15px; cursor: pointer; border-right: 1px solid #2e3a44; transition: 0.2s; }
   .nav-item:last-child { border-right: none; }
-  .nav-item.active { background: #f4f0ea; color: #333; border-top: 2px solid #8a1a1a; font-weight: bold; }
+  .nav-item.active { background: #14181c; color: #8ab0c8; border-top: 2px solid #8ab0c8; font-weight: bold; }
 
-  /* 主内容区 */
   .main-content { padding: 15px; max-width: 800px; margin: 0 auto; }
   
-  /* 面板切换 */
   .tab-panel { display: none; animation: fadeIn 0.3s ease; }
   .tab-panel.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* 维基风卡片 */
-  .wiki-card { background: #fffdf5; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); overflow: hidden; }
-  .wiki-card-header { background: #e5dec9; padding: 8px 15px; font-size: 14px; font-weight: bold; color: #333; border-bottom: 1px solid #ccc; }
+  /* 暗色维基卡片 */
+  .wiki-card { background: #1a2026; border: 1px solid #2e3a44; border-radius: 5px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+  .wiki-card-header { background: #263038; padding: 10px 15px; font-size: 14px; font-weight: bold; color: #a8bcc8; border-bottom: 1px solid #2e3a44; }
   .wiki-card-body { padding: 15px; }
-  .wiki-card-body a { color: #8a1a1a; text-decoration: none; display: block; margin-bottom: 10px; font-size: 15px; }
-  .wiki-card-body a:hover { text-decoration: underline; }
-  .wiki-card-body p { font-size: 14px; color: #444; margin-bottom: 10px; line-height: 1.8; }
+  .wiki-card-body a { color: #8ab0c8; text-decoration: none; display: block; margin-bottom: 10px; font-size: 15px; transition: 0.2s; }
+  .wiki-card-body a:hover { color: #d0d8e0; text-decoration: underline; }
+  .wiki-card-body p { font-size: 14px; color: #96a4b0; margin-bottom: 10px; line-height: 1.8; }
+  
+  .level-tag { font-size: 12px; padding: 2px 6px; border-radius: 2px; font-family: monospace; display: inline-block; margin-bottom: 10px; }
+  .level-mid { background: #5a4a1a; color: #f0d080; border: 1px solid #8a6a2a; }
 </style>
 </head>
 <body>
 
-<!-- ====== 指纹验证遮罩层 ====== -->
+<!-- ====== 身份验证遮罩层 ====== -->
 <div id="auth-overlay">
-  <div class="auth-title">LACC 内部安全网关</div>
-  <div class="auth-desc" id="auth-status">请在下方指纹识别区长按验证</div>
-  
-  <div class="fingerprint-container" id="finger-box">
-    <svg class="progress-ring">
-      <circle class="progress-ring__circle" id="progress-circle" r="68" cx="70" cy="70"></circle>
-    </svg>
-    <svg class="fingerprint-svg" viewBox="0 0 24 24">
-      <path d="M17.81 4.47c-.08 0-.16-.02-.23-.06C15.66 3.42 14 3 12.01 3c-1.98 0-3.86.47-5.57 1.41-.24.13-.54.04-.68-.2-.13-.24-.04-.54.2-.68C7.82 2.52 9.86 2 12.01 2c2.13 0 3.99.47 6.03 1.52.25.13.34.43.21.67-.09.18-.26.28-.44.28zM3.5 9.72c-.1 0-.2-.03-.29-.09-.23-.16-.28-.47-.12-.7.99-1.4 2.25-2.5 3.75-3.27C9.98 4.04 14 4.03 17.15 5.65c1.5.77 2.76 1.86 3.75 3.25.16.22.11.54-.12.7-.23.16-.54.11-.7-.12-.9-1.26-2.04-2.25-3.39-2.94-2.87-1.47-6.54-1.47-9.4.01-1.36.7-2.5 1.7-3.4 2.96-.08.14-.23.21-.39.21zm6.25 12.07c-.1 0-.2-.03-.29-.08-1.26-.71-2.29-1.7-3.03-2.96-.75-1.28-1.14-2.7-1.14-4.16 0-3.53 2.86-6.39 6.39-6.39s6.39 2.86 6.39 6.39c0 .28-.22.5-.5.5s-.5-.22-.5-.5c0-2.98-2.41-5.39-5.39-5.39s-5.39 2.41-5.39 5.39c0 1.25.33 2.46.97 3.55.64 1.09 1.54 1.94 2.62 2.55.24.14.33.44.19.68-.1.17-.26.27-.44.27zm4.35-1.69c-.1 0-.2-.03-.29-.09-.66-.46-1.21-1.03-1.62-1.7-.42-.69-.64-1.49-.64-2.31 0-2.18 1.78-3.96 3.96-3.96s3.96 1.78 3.96 3.96c0 .28-.22.5-.5.5s-.5-.22-.5-.5c0-1.63-1.33-2.96-2.96-2.96s-2.96 1.33-2.96 2.96c0 .61.16 1.21.47 1.72.31.51.72.93 1.21 1.28.23.16.28.47.12.7-.09.14-.24.21-.4.21zm-2.12-5.96c-.8 0-1.45.65-1.45 1.45 0 .28-.22.5-.5.5s-.5-.22-.5-.5c0-1.35 1.1-2.45 2.45-2.45s2.45 1.1 2.45 2.45c0 .48-.14.95-.39 1.35-.15.24-.45.31-.69.16-.24-.15-.31-.45-.16-.69.16-.26.25-.56.25-.87 0-.8-.65-1.45-1.45-1.45z"/>
-    </svg>
+  <div class="auth-box">
+    <div class="auth-title">建立加密连接中...</div>
+    
+    <!-- 第一阶段：文字加载 -->
+    <div class="terminal-text" id="term-text">
+      <div>[系统] 正在连接北美1号站点服务器...</div>
+      <div>[网络] 绕过公共网关，启用暗网路由...</div>
+      <div>[安全] 校验站点常理防护盾...</div>
+      <div>[状态] 通信链路建立完毕，等待身份认证。</div>
+    </div>
+
+    <!-- 第一阶段：进度条 -->
+    <div class="progress-container" id="progress-container">
+      <div id="progress-bar"></div>
+    </div>
+
+    <!-- 第二阶段：指纹验证 -->
+    <div id="verify-action">
+      <div class="fingerprint-container" id="finger-box">
+        <svg class="progress-ring">
+          <circle class="progress-ring__circle" id="progress-circle" r="58" cx="60" cy="60"></circle>
+        </svg>
+        <svg class="fingerprint-svg" viewBox="0 0 24 24">
+          <path d="M17.81 4.47c-.08 0-.16-.02-.23-.06C15.66 3.42 14 3 12.01 3c-1.98 0-3.86.47-5.57 1.41-.24.13-.54.04-.68-.2-.13-.24-.04-.54.2-.68C7.82 2.52 9.86 2 12.01 2c2.13 0 3.99.47 6.03 1.52.25.13.34.43.21.67-.09.18-.26.28-.44.28zM3.5 9.72c-.1 0-.2-.03-.29-.09-.23-.16-.28-.47-.12-.7.99-1.4 2.25-2.5 3.75-3.27C9.98 4.04 14 4.03 17.15 5.65c1.5.77 2.76 1.86 3.75 3.25.16.22.11.54-.12.7-.23.16-.54.11-.7-.12-.9-1.26-2.04-2.25-3.39-2.94-2.87-1.47-6.54-1.47-9.4.01-1.36.7-2.5 1.7-3.4 2.96-.08.14-.23.21-.39.21zm6.25 12.07c-.1 0-.2-.03-.29-.08-1.26-.71-2.29-1.7-3.03-2.96-.75-1.28-1.14-2.7-1.14-4.16 0-3.53 2.86-6.39 6.39-6.39s6.39 2.86 6.39 6.39c0 .28-.22.5-.5.5s-.5-.22-.5-.5c0-2.98-2.41-5.39-5.39-5.39s-5.39 2.41-5.39 5.39c0 1.25.33 2.46.97 3.55.64 1.09 1.54 1.94 2.62 2.55.24.14.33.44.19.68-.1.17-.26.27-.44.27zm4.35-1.69c-.1 0-.2-.03-.29-.09-.66-.46-1.21-1.03-1.62-1.7-.42-.69-.64-1.49-.64-2.31 0-2.18 1.78-3.96 3.96-3.96s3.96 1.78 3.96 3.96c0 .28-.22.5-.5.5s-.5-.22-.5-.5c0-1.63-1.33-2.96-2.96-2.96s-2.96 1.33-2.96 2.96c0 .61.16 1.21.47 1.72.31.51.72.93 1.21 1.28.23.16.28.47.12.7-.09.14-.24.21-.4.21zm-2.12-5.96c-.8 0-1.45.65-1.45 1.45 0 .28-.22.5-.5.5s-.5-.22-.5-.5c0-1.35 1.1-2.45 2.45-2.45s2.45 1.1 2.45 2.45c0 .48-.14.95-.39 1.35-.15.24-.45.31-.69.16-.24-.15-.31-.45-.16-.69.16-.26.25-.56.25-.87 0-.8-.65-1.45-1.45-1.45z"/>
+        </svg>
+      </div>
+      <div style="color: #6a7a88; font-size: 12px; margin-top: 15px; font-family: monospace;">长按指纹进行身份核验</div>
+    </div>
   </div>
 </div>
 
 <!-- ====== 主界面 ====== -->
 <div id="main-content">
   
-  <!-- 头部 -->
   <div class="top-header">
     <h1>国际常理保护协会</h1>
   </div>
 
-  <!-- 顶部导航 -->
   <div class="nav-bar">
     <div class="nav-item active" onclick="switchTab('archive', this)">异常档案</div>
     <div class="nav-item" onclick="switchTab('about', this)">组织简介</div>
   </div>
 
-  <!-- 内容区 -->
   <div class="main-content">
     
-    <!-- 档案面板 (默认显示) -->
+    <!-- 档案面板 -->
     <div id="tab-archive" class="tab-panel active">
       <div class="wiki-card">
         <div class="wiki-card-header">重点异常档案</div>
         <div class="wiki-card-body">
-          <a href="LAC-4.html" style="font-size: 18px; font-weight: bold; margin-bottom: 5px;">LAC-4：海蛇</a>
-          <p style="color: #b8860b; font-size: 13px; font-weight: bold; margin-bottom: 10px;">危险等级：中危</p>
-          <p>通体由纯粹海水凝聚构成的巨型海洋异常生物，与 LAC-3（地蛇）为天然对立制衡关系。具备无限循环复苏特性。</p>
+          <a href="LAC-4.html" style="font-size: 18px; font-weight: bold;">LAC-4：海蛇</a>
+          <div class="level-tag level-mid">危险等级：中危</div>
+          <p>通体由纯粹海水凝聚构成的巨型海洋异常生物，与 LAC-3（地蛇）为天然对立制衡关系。具备无限循环复苏特性，无法彻底封印。</p>
         </div>
       </div>
 
@@ -110,7 +140,6 @@
           <a href="#">LAC-3：地蛇（高危）</a>
           <a href="#">LAC-089：无尽马克杯（无危）</a>
           <a href="#">LAC-112：逆模因录像带（低危）</a>
-          <a href="#">LAC-007：无尽楼梯间（低危）</a>
         </div>
       </div>
     </div>
@@ -118,7 +147,7 @@
     <!-- 简介面板 -->
     <div id="tab-about" class="tab-panel">
       <div class="wiki-card">
-        <div class="wiki-card-header">LACC 组织简介</div>
+        <div class="wiki-card-header">协会概述</div>
         <div class="wiki-card-body">
           <p><strong>国际常理保护协会（LACC）</strong>是一个致力于收容异常现象、保护人类常态、维护全球物理法则稳定的跨国秘密组织。</p>
           <p>我们的宗旨是：<strong>守护常理 · 隔绝异常 · 维持常态</strong>。我们将一切可能引发公众恐慌、破坏社会秩序的异常事物隔离在人类的认知之外。</p>
@@ -126,7 +155,7 @@
       </div>
 
       <div class="wiki-card">
-        <div class="wiki-card-header">部门架构简述</div>
+        <div class="wiki-card-header">部门架构</div>
         <div class="wiki-card-body">
           <p><strong>最高决策层</strong>：最高理事会统筹全局，伦理委员会实行独立监察。</p>
           <p><strong>异常研究部</strong>：负责模因解析、逆异常修正、异常科技开发与古遗物调查。</p>
@@ -141,19 +170,40 @@
 </div>
 
 <script>
-  // ====== 指纹验证逻辑 ======
+  // ====== 第一阶段：加载进度条逻辑 ======
+  const progressBar = document.getElementById('progress-bar');
+  const progressContainer = document.getElementById('progress-container');
+  const verifyAction = document.getElementById('verify-action');
+  let loadProgress = 0;
+
+  let loadInterval = setInterval(() => {
+    loadProgress += Math.random() * 15;
+    if (loadProgress >= 100) {
+      loadProgress = 100;
+      clearInterval(loadInterval);
+      
+      // 加载完毕，隐藏进度条，显示指纹
+      setTimeout(() => {
+        progressContainer.style.display = 'none';
+        verifyAction.style.display = 'block';
+        setTimeout(() => { verifyAction.style.opacity = '1'; }, 50);
+      }, 400);
+    }
+    progressBar.style.width = loadProgress + '%';
+  }, 200);
+
+  // ====== 第二阶段：指纹长按逻辑 ======
   const fingerBox = document.getElementById('finger-box');
   const progressCircle = document.getElementById('progress-circle');
-  const statusText = document.getElementById('auth-status');
   const overlay = document.getElementById('auth-overlay');
   const mainContent = document.getElementById('main-content');
   
   let pressTimer;
   let pressProgress = 0;
   let isScanning = false;
-  const totalTime = 1500; // 长按 1.5 秒验证通过
+  const totalTime = 1500; 
   const intervalTime = 30; 
-  const circumference = 439.8;
+  const circumference = 364.4; // 2 * PI * 58
 
   const startScan = (e) => {
     e.preventDefault(); 
@@ -161,8 +211,6 @@
     
     isScanning = true;
     fingerBox.classList.add('scanning');
-    statusText.textContent = "正在读取生物特征...";
-    statusText.style.color = "#8ab0c8";
 
     pressTimer = setInterval(() => {
       if (!isScanning) return;
@@ -187,9 +235,6 @@
     fingerBox.classList.remove('scanning');
     
     if (pressProgress < 1) {
-      statusText.textContent = "验证中断，请重新长按识别";
-      statusText.style.color = "#8a3a3a";
-      
       let backInterval = setInterval(() => {
         pressProgress -= 0.05;
         if (pressProgress <= 0) {
@@ -206,8 +251,6 @@
     isScanning = false;
     fingerBox.classList.remove('scanning');
     fingerBox.classList.add('success');
-    statusText.textContent = "身份已确认，正在加载系统...";
-    statusText.style.color = "#4caf50";
     
     setTimeout(() => {
       overlay.style.opacity = '0';
@@ -226,14 +269,11 @@
   fingerBox.addEventListener('touchend', endScan);
   fingerBox.addEventListener('touchcancel', endScan);
 
-  // ====== 顶部导航切换逻辑 ======
+  // ====== 导航切换 ======
   function switchTab(tabId, btnElement) {
-    // 移除所有导航项的 active
     document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-    // 隐藏所有面板
     document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
     
-    // 激活点击的导航和对应面板
     btnElement.classList.add('active');
     document.getElementById('tab-' + tabId).classList.add('active');
   }
