@@ -48,7 +48,7 @@
   #welcome-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0c0e; z-index: 10000; display: none; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease; padding: 20px; text-align: center; }
   .welcome-text { color: #8ab0c8; font-size: 18px; letter-spacing: 2px; font-family: monospace; text-align: center; line-height: 1.8; }
   
-  /* 铁拳图标（默认隐藏） */
+  /* 铁拳图标 */
   .fist-icon { display: none; font-size: 80px; color: #fff; text-shadow: 0 0 20px #fff; margin-bottom: 20px; }
 
   /* ====== 主界面 ====== */
@@ -205,8 +205,14 @@
 </div>
 
 <script>
-  // ====== 账号数据库 ======
-  const validNormalIDs = ["LASSC–QC–0001", "LASSC–HQ–0001", "LASSC–HZ–0001", "LASSC–HQ–0002"];
+  // ====== 账号数据库（已加入 TY-0001） ======
+  const validNormalIDs = [
+    "LASSC-QC-0001", 
+    "LASSC-HQ-0001", 
+    "LASSC-HZ-0001", 
+    "LASSC-HQ-0002",
+    "LASSC-TY-0001" // 新加的账号
+  ];
   let currentUserID = "";
 
   const progressBar = document.getElementById('progress-bar');
@@ -298,10 +304,10 @@
     let specialTheme = "";
     let welcomeContent = "";
     let badgeText = input;
-    let stayTime = 2500; // 默认欢迎语停留时间
+    let stayTime = 2500;
 
     // 1. 叛逃者彩蛋
-    if (input === "LASSC–RG–0001") {
+    if (input === "LASSC-RG-0001") {
       isValid = true; specialTheme = "theme-renegade";
       welcomeScreen.style.background = "#3a0505"; welcomeMsg.style.color = "#ff6060";
       welcomeContent = `叛逃者……你回来了？<br><br>你的终端已被协会特遣小队监控。<br>请停留在原地，不要反抗，<br>不然我们将采取必要的武力措施。`;
@@ -318,7 +324,7 @@
 
     // 3. 至高会彩蛋
     } else if (input === "ZGH-QJ-0001") {
-      isValid = true; specialTheme = "theme-none"; // 保持默认蓝色
+      isValid = true; specialTheme = "theme-none"; 
       welcomeScreen.style.background = "#051020"; welcomeMsg.style.color = "#8ab0c8";
       fistIcon.style.display = "block";
       welcomeContent = `至高会已接管此系统。<br>特工辛苦你了，情报到手了吧，<br>撤离！`;
@@ -342,26 +348,22 @@
       errorText.style.display = 'none';
       currentUserID = badgeText;
       
-      // 隐藏验证框
       document.getElementById('auth-overlay').style.opacity = '0';
       setTimeout(() => {
         document.getElementById('auth-overlay').style.display = 'none';
         
-        // 显示过渡层
         welcomeMsg.innerHTML = welcomeContent;
         welcomeScreen.style.display = 'flex';
         welcomeScreen.style.opacity = '1';
 
-        // 倒计时进入主界面
         setTimeout(() => {
           welcomeScreen.style.opacity = '0';
           setTimeout(() => {
             welcomeScreen.style.display = 'none';
-            fistIcon.style.display = "none"; // 重置铁拳
+            fistIcon.style.display = "none";
             document.getElementById('main-content').style.display = 'block';
             setTimeout(() => { document.getElementById('main-content').style.opacity = '1'; }, 50);
             
-            // 初始化主界面信息与主题
             setupMainInterface(input, specialTheme);
           }, 800);
         }, stayTime);
@@ -371,16 +373,13 @@
 
   // 设置主界面信息
   function setupMainInterface(rawID, themeClass) {
-    // 清除旧主题
     document.body.className = "";
     if (themeClass) document.body.classList.add(themeClass);
 
-    // 右上角编号
     document.getElementById('user-badge').innerText = currentUserID;
 
-    // 机密区权限判断
     const classifiedDiv = document.getElementById('classified-content');
-    const isAuthorized = validNormalIDs.includes(rawID); // 只有正常长官账号有权限
+    const isAuthorized = validNormalIDs.includes(rawID);
 
     if (isAuthorized) {
       classifiedDiv.innerHTML = `
