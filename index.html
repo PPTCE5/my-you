@@ -259,7 +259,6 @@
   const sessionAuth = sessionStorage.getItem('lacc_session_auth');
   
   if (sessionAuth === 'true') {
-    // 标签页未关，直接进主界面
     document.getElementById('auth-overlay').style.display = 'none';
     document.getElementById('main-content').style.display = 'block';
     document.getElementById('main-content').style.opacity = '1';
@@ -268,16 +267,14 @@
     const cachedID = sessionStorage.getItem('lacc_raw_id');
     const cachedTheme = sessionStorage.getItem('lacc_theme');
     if (cachedTheme && cachedTheme !== "") document.body.classList.add(cachedTheme);
-    setTimeout(() => { setupMainInterface(cachedID, cachedTheme); }, 100);
+    setTimeout(() => { window.setupMainInterface(cachedID, cachedTheme); }, 100);
 
-    // 恢复音乐（点击屏幕任意处触发）
     document.body.addEventListener('click', function() {
         var bgm = document.getElementById('bgm');
         if (bgm && bgm.paused) { bgm.volume = 0.3; bgm.play(); }
     }, { once: true });
     
   } else {
-    // 正常走验证流程
     const progressBar = document.getElementById('progress-bar');
     const progressContainer = document.getElementById('progress-container');
     const verifyAction = document.getElementById('verify-action');
@@ -363,7 +360,6 @@
       "LASSC-HQ-0002": "欢迎您副后勤部长"
     };
     const normalStaffIDs = ["LASSC-TY-0001"];
-    let currentUserID = "";
 
     window.checkLogin = function() {
       const input = document.getElementById('id-input').value.trim();
@@ -432,9 +428,6 @@
 
       if (isValid) {
         errorText.style.display = 'none';
-        currentUserID = badgeText;
-
-        // 写入单次会话缓存
         sessionStorage.setItem('lacc_session_auth', 'true');
         sessionStorage.setItem('lacc_user_id', badgeText);
         sessionStorage.setItem('lacc_raw_id', input);
