@@ -1,3 +1,8 @@
+<script>
+  if (sessionStorage.getItem('lacc_session_auth') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
 <!DOCTYPE html>
 <html lang="zh">
 <head>
