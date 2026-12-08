@@ -12,7 +12,6 @@
   #auth-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0c0e; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease; }
   .auth-box { width: 100%; max-width: 400px; text-align: center; padding: 20px; display: flex; flex-direction: column; align-items: center; }
 
-  /* ====== 战术扫描 Logo 特效 ====== */
   .logo-container {
     position: relative; width: 150px; height: 150px; margin-bottom: 20px; overflow: hidden; 
     border: 1px solid rgba(138, 176, 200, 0.2); box-shadow: inset 0 0 20px rgba(138, 176, 200, 0.1);
@@ -44,7 +43,6 @@
   .progress-container { width: 100%; height: 4px; background: #1a2026; border: 1px solid #2e3a44; margin-bottom: 30px; border-radius: 2px; overflow: hidden; }
   #progress-bar { width: 0%; height: 100%; background: #8ab0c8; box-shadow: 0 0 10px #8ab0c8; transition: width 0.1s linear; }
 
-  /* 指纹 */
   #verify-action { display: none; opacity: 0; transition: opacity 0.5s ease; }
   .fingerprint-container { width: 120px; height: 120px; border-radius: 50%; border: 2px dashed #2e3a44; display: flex; justify-content: center; align-items: center; position: relative; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; transition: 0.3s; margin: 0 auto; }
   .fingerprint-container.scanning { border-color: #8ab0c8; box-shadow: 0 0 20px rgba(138, 176, 200, 0.3); background: radial-gradient(circle, rgba(138,176,200,0.1) 0%, rgba(10,12,14,0) 70%); }
@@ -56,7 +54,6 @@
   .progress-ring__circle { stroke-dasharray: 364; stroke-dashoffset: 364; stroke: #8ab0c8; stroke-width: 4; fill: transparent; transition: stroke-dashoffset 0.1s linear, stroke 0.3s; }
   .fingerprint-container.success .progress-ring__circle { stroke: #4caf50; }
 
-  /* 密码输入 */
   #login-action { display: none; opacity: 0; transition: opacity 0.5s ease; width: 100%; max-width: 300px; margin: 0 auto; }
   .login-input { width: 100%; padding: 12px; background: #14181c; border: 1px solid #2e3a44; color: #8ab0c8; font-family: monospace; text-align: center; font-size: 16px; margin-bottom: 15px; outline: none; letter-spacing: 2px; }
   .login-input:focus { border-color: #8ab0c8; box-shadow: 0 0 10px rgba(138, 176, 200, 0.2); }
@@ -64,14 +61,12 @@
   .login-btn:active { background: #263038; }
   .error-text { color: #d87070; font-size: 12px; margin-top: 10px; text-align: center; font-family: monospace; display: none; }
 
-  /* ====== 过渡动画层 ====== */
   #welcome-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0c0e; z-index: 10000; display: none; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease; padding: 20px; text-align: center; }
   .welcome-text { color: #8ab0c8; font-size: 18px; letter-spacing: 2px; font-family: monospace; text-align: center; line-height: 1.8; }
   .fist-icon { display: none; font-size: 80px; color: #fff; text-shadow: 0 0 20px #fff; margin-bottom: 20px; }
   .vatican-flag { display: none; width: 120px; height: 80px; border: 1px solid #ccc; background: linear-gradient(to right, #fcd116 50%, #ffffff 50%); position: relative; margin-bottom: 20px; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
   .vatican-flag::after { content: '✟'; position: absolute; top: 50%; left: 75%; transform: translate(-50%, -50%); color: #999; font-size: 30px; }
 
-  /* ====== 主界面 ====== */
   #main-content { display: none; opacity: 0; transition: opacity 0.8s ease; min-height: 100vh; }
   .top-header { background: #14181c; padding: 20px 15px 15px; border-bottom: 2px solid #4a6a80; display: flex; justify-content: space-between; align-items: center; transition: border 0.5s; }
   .top-header h1 { font-size: 18px; letter-spacing: 2px; font-weight: normal; color: #d0d8e0; margin: 0; }
@@ -90,8 +85,14 @@
   .wiki-card { background: #1a2026; border: 1px solid #2e3a44; border-radius: 5px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.2); transition: 0.5s; }
   .wiki-card-header { background: #263038; padding: 10px 15px; font-size: 14px; font-weight: bold; color: #a8bcc8; border-bottom: 1px solid #2e3a44; transition: 0.5s; }
   .wiki-card-body { padding: 15px; }
-  .wiki-card-body a { color: #8ab0c8; text-decoration: none; display: block; margin-bottom: 10px; font-size: 15px; transition: 0.2s; }
-  .wiki-card-body a:hover { color: #d0d8e0; text-decoration: underline; }
+  
+  /* 更新：文件链接的样式 */
+  .file-link { 
+    color: #8ab0c8; text-decoration: none; display: block; margin-bottom: 10px; font-size: 15px; 
+    transition: 0.2s; border-bottom: 1px dashed #2e3a44; padding-bottom: 5px;
+  }
+  .file-link:hover { color: #d0d8e0; border-bottom-color: #8ab0c8; }
+  
   .wiki-card-body p { font-size: 14px; color: #96a4b0; margin-bottom: 10px; line-height: 1.8; }
   
   .level-tag { font-size: 12px; padding: 2px 6px; border-radius: 2px; font-family: monospace; display: inline-block; margin-bottom: 10px; }
@@ -100,7 +101,6 @@
 
   .denied-box { background: #2a1414; border: 1px solid #6a2a2a; color: #f08080; padding: 20px; text-align: center; border-radius: 5px; font-family: monospace; letter-spacing: 2px; margin-top: 20px; }
 
-  /* ====== 通讯系统 (伪留言板) ====== */
   .comm-box { display: flex; margin-bottom: 10px; }
   .comm-input { flex: 1; padding: 12px; background: #14181c; border: 1px solid #2e3a44; color: #8ab0c8; font-family: monospace; font-size: 14px; outline: none; border-radius: 3px 0 0 3px; }
   .comm-input:focus { border-color: #8ab0c8; }
@@ -114,7 +114,7 @@
   .msg-system { background: #14181c; border-left: 3px solid #4a6a80; color: #6a7a88; align-self: flex-start; max-width: 85%; }
   .msg-system span { color: #8ab0c8; font-weight: bold; display: block; margin-bottom: 5px; font-size: 12px; }
 
-  /* ====== 特殊主题样式 ====== */
+  /* 特殊主题样式 */
   body.theme-renegade { background: #1a0505; color: #ffb8b8; }
   body.theme-renegade .top-header { border-bottom: 2px solid #8a1a1a; background: #2a0505; }
   body.theme-renegade .nav-bar { background: #2a0505; border-bottom: 1px solid #5a1010; }
@@ -122,7 +122,7 @@
   body.theme-renegade .nav-item.active { background: #1a0505; color: #ff6060; border-top: 2px solid #ff6060; }
   body.theme-renegade .wiki-card { background: #2a0808; border: 1px solid #5a1010; }
   body.theme-renegade .wiki-card-header { background: #3a0a0a; color: #ff8888; border-bottom: 1px solid #5a1010; }
-  body.theme-renegade .wiki-card-body a { color: #ff6060; }
+  body.theme-renegade .file-link { color: #ff6060; border-bottom-color: #5a1010; }
   body.theme-renegade #user-badge { color: #ff6060; border-color: #8a1a1a; }
   body.theme-renegade .msg-user { background: #3a0a0a; border-left-color: #ff6060; color: #ffb8b8; }
   body.theme-renegade .msg-system { background: #2a0808; border-left-color: #8a1a1a; }
@@ -134,13 +134,12 @@
   body.theme-equality .nav-item.active { background: #051a0a; color: #60ff90; border-top: 2px solid #60ff90; }
   body.theme-equality .wiki-card { background: #082a0e; border: 1px solid #105a20; }
   body.theme-equality .wiki-card-header { background: #0a3a14; color: #88ffa8; border-bottom: 1px solid #105a20; }
-  body.theme-equality .wiki-card-body a { color: #60ff90; }
+  body.theme-equality .file-link { color: #60ff90; border-bottom-color: #105a20; }
   body.theme-equality #user-badge { color: #60ff90; border-color: #1a8a3a; }
 </style>
 </head>
 <body>
 
-<!-- ====== 身份验证流程 ====== -->
 <div id="auth-overlay">
   <div class="auth-box">
     <div class="logo-container">
@@ -152,9 +151,7 @@
       <div class="crosshair ch-br"></div>
       <div class="data-loading">SYS.BOOT // OK</div>
     </div>
-
     <div class="auth-title" id="auth-title">建立加密连接中...</div>
-    
     <div class="terminal-text" id="term-text">
       <div>[系统] 正在连接北美1号站点服务器...</div>
       <div>[网络] 绕过公共网关，启用暗网路由...</div>
@@ -164,7 +161,6 @@
     <div class="progress-container" id="progress-container">
       <div id="progress-bar"></div>
     </div>
-
     <div id="verify-action">
       <div class="fingerprint-container" id="finger-box">
         <svg class="progress-ring"><circle class="progress-ring__circle" id="progress-circle" r="58" cx="60" cy="60"></circle></svg>
@@ -172,7 +168,6 @@
       </div>
       <div style="color: #6a7a88; font-size: 12px; margin-top: 15px; font-family: monospace;">长按指纹进行身份核验</div>
     </div>
-
     <div id="login-action">
       <input type="text" id="id-input" class="login-input" placeholder="输入特工编号/密码" autocomplete="off">
       <button class="login-btn" onclick="checkLogin()">验证身份</button>
@@ -181,16 +176,13 @@
   </div>
 </div>
 
-<!-- ====== 过渡动画层 ====== -->
 <div id="welcome-screen">
   <div class="fist-icon" id="fist-icon">✊</div>
   <div class="vatican-flag" id="vatican-flag"></div>
   <div class="welcome-text" id="welcome-msg"></div>
 </div>
 
-<!-- ====== 主界面 ====== -->
 <div id="main-content">
-  
   <div class="top-header">
     <h1>国际常理保护协会</h1>
     <div id="user-badge">GUEST</div>
@@ -205,30 +197,50 @@
 
   <div class="main-content">
     
-    <!-- 档案 -->
     <div id="tab-archive" class="tab-panel active">
       <div class="wiki-card">
         <div class="wiki-card-header">重点异常档案</div>
         <div class="wiki-card-body">
-          <a href="LAC-4.html" style="font-size: 18px; font-weight: bold;">LAC-4：海蛇</a>
+          <!-- 这里把 LAC-4 变成了链接 -->
+          <a href="LAC-4.html" class="file-link" style="font-size: 18px; font-weight: bold;">LAC-4：海蛇</a>
           <div class="level-tag level-mid">危险等级：中危</div>
-          <p>通体由纯粹海水凝聚构成的巨型海洋异常生物，与 LAC-3（地蛇）为天然对立制衡关系。具备无限循环复苏特性，无法彻底封印。</p>
+          <p>通体由纯粹海水凝聚构成的巨型海洋异常生物，与 LAC-3（地蛇）为天然对立制衡关系。具备无限循环复苏特性，无法彻底封印。点击上方链接查看详细卷宗。</p>
         </div>
       </div>
+      
       <div class="wiki-card">
         <div class="wiki-card-header">档案索引</div>
         <div class="wiki-card-body">
-          <a href="#">LAC-3：地蛇（高危）</a>
-          <a href="#">LAC-089：无尽马克杯（无危）</a>
-          <a href="#">LAC-112：逆模因录像带（低危）</a>
+          <!-- 地蛇变成了灰色不可点击 -->
+          <span style="color: #6a7a88; display: block; margin-bottom: 10px; font-size: 15px; text-decoration: line-through;">LAC-3：地蛇（权限不足/数据损坏）</span>
+          
+          <!-- 其他变成了可点击链接 -->
+          <a href="LAC-089.html" class="file-link">LAC-089：无尽马克杯</a>
+          <a href="LAC-112.html" class="file-link">LAC-112：逆模因录像带</a>
         </div>
       </div>
     </div>
 
-    <!-- 简介与食堂菜单 -->
     <div id="tab-about" class="tab-panel">
+      <div class="wiki-card">
+        <div class="wiki-card-header">协会概述</div>
+        <div class="wiki-card-body">
+          <p><strong>国际常理保护协会（LACC）</strong>是一个致力于收容异常现象、保护人类常态、维护全球物理法则稳定的跨国秘密组织。</p>
+          <p>我们的宗旨是：<strong>守护常理 · 隔绝异常 · 维持常态</strong>。</p>
+        </div>
+      </div>
       
-      <!-- 新增的今日食堂特供 -->
+      <div class="wiki-card">
+        <div class="wiki-card-header">部门架构</div>
+        <div class="wiki-card-body">
+          <p><strong>最高决策层</strong>：最高理事会统筹全局，伦理委员会实行独立监察。</p>
+          <p><strong>异常研究部</strong>：负责模因解析、逆异常修正、异常科技开发与古遗物调查。</p>
+          <p><strong>武装与战备部</strong>：负责武装突击、重火力压制与特殊装备制造。</p>
+          <p><strong>监测管控部</strong>：涵盖气象、深海、空中及多维空间，全天候监测异常波动。</p>
+          <p><strong>人事与内务部</strong>：负责特工审查、记忆消除、后勤调度与数据安全。</p>
+        </div>
+      </div>
+
       <div class="wiki-card" style="border: 1px solid #5a4a1a;">
         <div class="wiki-card-header" style="background: #3a2a0a; color: #f0d080;">设施后勤部：一号站点今日食堂特供</div>
         <div class="wiki-card-body">
@@ -262,59 +274,27 @@
           </div>
         </div>
       </div>
-
-      <div class="wiki-card">
-        <div class="wiki-card-header">协会概述</div>
-        <div class="wiki-card-body">
-          <p><strong>国际常理保护协会（LACC）</strong>是一个致力于收容异常现象、保护人类常态、维护全球物理法则稳定的跨国秘密组织。</p>
-          <p>我们的宗旨是：<strong>守护常理 · 隔绝异常 · 维持常态</strong>。</p>
-        </div>
-      </div>
-      
-      <div class="wiki-card">
-        <div class="wiki-card-header">部门架构</div>
-        <div class="wiki-card-body">
-          <p><strong>最高决策层</strong>：最高理事会统筹全局，伦理委员会实行独立监察。</p>
-          <p><strong>异常研究部</strong>：负责模因解析、逆异常修正、异常科技开发与古遗物调查。</p>
-          <p><strong>武装与战备部</strong>：负责武装突击、重火力压制与特殊装备制造。</p>
-          <p><strong>监测管控部</strong>：涵盖气象、深海、空中及多维空间，全天候监测异常波动。</p>
-          <p><strong>人事与内务部</strong>：负责特工审查、记忆消除、后勤调度与数据安全。</p>
-        </div>
-      </div>
-
     </div>
 
-    <!-- 通讯终端 (伪留言板) -->
     <div id="tab-comm" class="tab-panel">
       <div class="wiki-card">
         <div class="wiki-card-header">内部加密通讯系统</div>
         <div class="wiki-card-body">
           <p style="font-size: 12px; color: #6a7a88; margin-bottom: 15px;">[ 警告：所有通讯均受伦理委员会监控。请勿发送违规信息。 ]</p>
-          
           <div class="comm-box">
             <input type="text" id="comm-input" class="comm-input" placeholder="输入加密留言...">
             <button class="comm-btn" onclick="sendMessage()">发送</button>
           </div>
-
           <div class="chat-area" id="chat-area">
             <div class="chat-msg msg-system">
               <span>[系统] 终端已连接</span>
               欢迎接入 LACC 通讯频段，请保持频道静默，等待指令。
-            </div>
-            <div class="chat-msg msg-system">
-              <span>[后勤调度部 - AI]</span>
-              近期异常频发，各小队请注意补充弹药和现实稳定锚。
-            </div>
-            <div class="chat-msg msg-system">
-              <span>[系统] 频段加密中...</span>
-              如果您有任何情报，请随时在此留言，系统将自动归档。
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 机密区 -->
     <div id="tab-classified" class="tab-panel">
       <div id="classified-content"></div>
     </div>
@@ -323,7 +303,6 @@
 </div>
 
 <script>
-  // ====== 数据库 ======
   const highRankIDs = {
     "LASSC-QC-0001": "欢迎您的到来，圣女大人",
     "LASSC-HQ-0001": "欢迎您后勤部长，愿人类长存",
@@ -331,7 +310,6 @@
     "LASSC-HQ-0002": "欢迎您副后勤部长"
   };
   const normalStaffIDs = ["LASSC-TY-0001"];
-  
   let currentUserID = "";
 
   const progressBar = document.getElementById('progress-bar');
@@ -340,7 +318,6 @@
   const loginAction = document.getElementById('login-action');
   let loadProgress = 0;
 
-  // 阶段1：进度条
   let loadInterval = setInterval(() => {
     loadProgress += Math.random() * 15;
     if (loadProgress >= 100) {
@@ -356,7 +333,6 @@
     progressBar.style.width = loadProgress + '%';
   }, 200);
 
-  // 阶段2：指纹
   const fingerBox = document.getElementById('finger-box');
   const progressCircle = document.getElementById('progress-circle');
   let pressTimer, pressProgress = 0, isScanning = false;
@@ -411,7 +387,6 @@
   fingerBox.addEventListener('touchend', endScan);
   fingerBox.addEventListener('touchcancel', endScan);
 
-  // 阶段3：密码验证 + 彩蛋判定
   function checkLogin() {
     const input = document.getElementById('id-input').value.trim();
     const errorText = document.getElementById('login-error');
@@ -420,14 +395,8 @@
     const fistIcon = document.getElementById('fist-icon');
     const vaticanFlag = document.getElementById('vatican-flag');
 
-    let isValid = false;
-    let specialTheme = "";
-    let welcomeContent = "";
-    let badgeText = input;
-    let stayTime = 2500;
-
-    fistIcon.style.display = "none";
-    vaticanFlag.style.display = "none";
+    let isValid = false, specialTheme = "", welcomeContent = "", badgeText = input, stayTime = 2500;
+    fistIcon.style.display = "none"; vaticanFlag.style.display = "none";
 
     if (input === "LASSC-RG-0001") {
       isValid = true; specialTheme = "theme-renegade";
@@ -486,23 +455,18 @@
     if (isValid) {
       errorText.style.display = 'none';
       currentUserID = badgeText;
-      
       document.getElementById('auth-overlay').style.opacity = '0';
       setTimeout(() => {
         document.getElementById('auth-overlay').style.display = 'none';
-        
         welcomeMsg.innerHTML = welcomeContent;
         welcomeScreen.style.display = 'flex';
         welcomeScreen.style.opacity = '1';
-
         setTimeout(() => {
           welcomeScreen.style.opacity = '0';
           setTimeout(() => {
             welcomeScreen.style.display = 'none';
-            
             document.getElementById('main-content').style.display = 'block';
             setTimeout(() => { document.getElementById('main-content').style.opacity = '1'; }, 50);
-            
             setupMainInterface(input, specialTheme);
           }, 800);
         }, stayTime);
@@ -513,9 +477,7 @@
   function setupMainInterface(rawID, themeClass) {
     document.body.className = "";
     if (themeClass && themeClass !== "") document.body.classList.add(themeClass);
-
     document.getElementById('user-badge').innerText = currentUserID;
-
     const classifiedDiv = document.getElementById('classified-content');
     const isAuthorized = highRankIDs[rawID] !== undefined; 
 
@@ -548,7 +510,6 @@
     document.getElementById('tab-' + tabId).classList.add('active');
   }
 
-  // ====== 伪留言板逻辑 ======
   function sendMessage() {
     const input = document.getElementById('comm-input');
     const chatArea = document.getElementById('chat-area');
@@ -573,8 +534,7 @@
     const sysReplies = [
       { name: "[精神检查与治疗部]", text: "检测到无意义情绪发泄，建议新兵前往心理评估科接受抗压训练。" },
       { name: "[数据安全部]", text: "该频段缺乏数据库支持，您的留言已被物理粉碎。请勿继续尝试。" },
-      { name: "[伦理委员会]", text: "警告：该网页制作人涉嫌欺骗特工感情，已记录在案。" },
-      { name: "[系统]", text: "信号中断...（其实是因为前端写不出真正的后端接口）" }
+      { name: "[伦理委员会]", text: "警告：该网页制作人涉嫌欺骗特工感情，已记录在案。" }
     ];
 
     sysReplies.forEach((reply, index) => {
@@ -588,6 +548,5 @@
     });
   }
 </script>
-
 </body>
 </html>
