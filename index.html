@@ -10,10 +10,78 @@
 
   /* ====== 身份验证流程 ====== */
   #auth-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0c0e; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease; }
-  .auth-box { width: 100%; max-width: 400px; text-align: center; padding: 20px; }
+  .auth-box { width: 100%; max-width: 400px; text-align: center; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+
+  /* ====== 战术扫描 Logo 特效 ====== */
+  .logo-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin-bottom: 20px;
+    overflow: hidden; /* 让扫描线只在框内动 */
+    border: 1px solid rgba(138, 176, 200, 0.2); /* 战术边框 */
+    box-shadow: inset 0 0 20px rgba(138, 176, 200, 0.1);
+    animation: glitch-border 4s infinite;
+  }
+
+  /* 图片主体：使用滤色模式完美去掉蓝色背景 */
+  .lacc-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    mix-blend-mode: screen; /* 去底色关键 */
+    opacity: 0;
+    animation: fadeInLogo 1s 1.5s forwards; /* 扫描线扫过后显现 */
+  }
+
+  /* 扫描线 */
+  .scanner-line {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #8ab0c8;
+    box-shadow: 0 0 10px #8ab0c8, 0 0 20px #8ab0c8;
+    animation: scan 1.5s linear forwards;
+  }
+
+  /* 战术四角准星 */
+  .crosshair {
+    position: absolute; width: 10px; height: 10px;
+    border: 2px solid #8ab0c8; opacity: 0;
+    animation: showCrosshair 0.5s 2s forwards;
+  }
+  .ch-tl { top: 5px; left: 5px; border-right: none; border-bottom: none; }
+  .ch-tr { top: 5px; right: 5px; border-left: none; border-bottom: none; }
+  .ch-bl { bottom: 5px; left: 5px; border-right: none; border-top: none; }
+  .ch-br { bottom: 5px; right: 5px; border-left: none; border-top: none; }
+
+  /* 动态文字加载 */
+  .data-loading {
+    position: absolute; bottom: 5px; left: 5px; width: 100%;
+    font-family: monospace; font-size: 10px; color: #8ab0c8; text-align: left;
+    opacity: 0; animation: showCrosshair 0.5s 2.5s forwards;
+  }
+
+  /* 动画关键帧 */
+  @keyframes scan {
+    0% { top: -10px; opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+  @keyframes fadeInLogo {
+    0% { opacity: 0; filter: grayscale(100%) brightness(2); }
+    100% { opacity: 0.9; filter: grayscale(100%) brightness(1); }
+  }
+  @keyframes showCrosshair { to { opacity: 1; } }
+  @keyframes glitch-border {
+    0%, 100% { border-color: rgba(138, 176, 200, 0.2); }
+    50% { border-color: rgba(138, 176, 200, 0.5); }
+  }
+
+  /* 标题与进度条 */
   .auth-title { color: #8ab0c8; font-size: 16px; letter-spacing: 2px; margin-bottom: 20px; text-shadow: 0 0 10px rgba(138, 176, 200, 0.5); }
-  
-  .terminal-text { font-size: 13px; color: #6a8a9a; text-align: left; height: 100px; margin-bottom: 20px; font-family: monospace; }
+  .terminal-text { font-size: 13px; color: #6a8a9a; text-align: left; height: 100px; width: 100%; margin-bottom: 20px; font-family: monospace; }
   .terminal-text div { margin-bottom: 5px; opacity: 0; animation: fadeInText 0.1s forwards; }
   .terminal-text div:nth-child(1) { animation-delay: 0.2s; }
   .terminal-text div:nth-child(2) { animation-delay: 0.6s; }
@@ -90,12 +158,8 @@
   
   .chat-area { margin-top: 15px; font-family: monospace; font-size: 14px; display: flex; flex-direction: column; gap: 10px; }
   .chat-msg { padding: 10px 15px; border-radius: 5px; line-height: 1.5; animation: fadeIn 0.3s ease; }
-  
-  /* 用户消息 */
   .msg-user { background: #1a2026; border-left: 3px solid #8ab0c8; color: #d0d8e0; align-self: flex-end; max-width: 85%; }
-  /* 系统警告 */
   .msg-warning { background: #2a1414; border: 1px solid #6a2a2a; color: #f08080; text-align: center; font-weight: bold; }
-  /* 系统对话 */
   .msg-system { background: #14181c; border-left: 3px solid #4a6a80; color: #6a7a88; align-self: flex-start; max-width: 85%; }
   .msg-system span { color: #8ab0c8; font-weight: bold; display: block; margin-bottom: 5px; font-size: 12px; }
 
@@ -128,6 +192,18 @@
 <!-- ====== 身份验证流程 ====== -->
 <div id="auth-overlay">
   <div class="auth-box">
+    
+    <!-- 战术扫描盾徽 -->
+    <div class="logo-container">
+      <div class="scanner-line"></div>
+      <img src="Image_1796693776043.jpg" alt="LACC Logo" class="lacc-logo">
+      <div class="crosshair ch-tl"></div>
+      <div class="crosshair ch-tr"></div>
+      <div class="crosshair ch-bl"></div>
+      <div class="crosshair ch-br"></div>
+      <div class="data-loading">SYS.BOOT // OK</div>
+    </div>
+
     <div class="auth-title" id="auth-title">建立加密连接中...</div>
     
     <div class="terminal-text" id="term-text">
@@ -495,15 +571,13 @@
     const text = input.value.trim();
     if (!text) return;
 
-    // 1. 显示用户输入的消息
     const userMsg = document.createElement('div');
     userMsg.className = 'chat-msg msg-user';
     userMsg.innerText = text;
     chatArea.appendChild(userMsg);
     input.value = '';
-    chatArea.scrollTop = chatArea.scrollHeight; // 滚动到底部
+    chatArea.scrollTop = chatArea.scrollHeight;
 
-    // 2. 假装传输一下，显示“系统敷衍”警告
     setTimeout(() => {
       const warningMsg = document.createElement('div');
       warningMsg.className = 'chat-msg msg-warning';
@@ -512,7 +586,6 @@
       chatArea.scrollTop = chatArea.scrollHeight;
     }, 800);
 
-    // 3. 自动追加几个系统对话（凑合着看）
     const sysReplies = [
       { name: "[精神检查与治疗部]", text: "检测到无意义情绪发泄，建议新兵前往心理评估科接受抗压训练。" },
       { name: "[数据安全部]", text: "该频段缺乏数据库支持，您的留言已被物理粉碎。请勿继续尝试。" },
@@ -527,7 +600,7 @@
         sysMsg.innerHTML = `<span>${reply.name}</span>${reply.text}`;
         chatArea.appendChild(sysMsg);
         chatArea.scrollTop = chatArea.scrollHeight;
-      }, 1500 + (index * 1000)); // 每隔1秒弹一条
+      }, 1500 + (index * 1000));
     });
   }
 </script>
