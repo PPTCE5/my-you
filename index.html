@@ -8,7 +8,6 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #14181c; color: #b8c2cc; font-family: "Courier New", "Songti SC", serif; line-height: 1.6; overflow-x: hidden; transition: background 0.5s; }
   
-  /* 验证层 */
   #auth-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0c0e; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.5s ease; }
   .auth-box { width: 100%; max-width: 400px; text-align: center; padding: 20px; display: flex; flex-direction: column; align-items: center; }
   .logo-container { position: relative; width: 150px; height: 150px; margin-bottom: 20px; overflow: hidden; border: 1px solid rgba(138, 176, 200, 0.2); box-shadow: inset 0 0 20px rgba(138, 176, 200, 0.1); animation: glitch-border 4s infinite; }
@@ -21,47 +20,41 @@
   @keyframes fadeInLogo { 0% { opacity: 0; filter: grayscale(100%) brightness(2); } 100% { opacity: 0.9; filter: grayscale(100%) brightness(1); } }
   @keyframes showCrosshair { to { opacity: 1; } }
   @keyframes glitch-border { 0%, 100% { border-color: rgba(138, 176, 200, 0.2); } 50% { border-color: rgba(138, 176, 200, 0.5); } }
-  
   .auth-title { color: #8ab0c8; font-size: 16px; letter-spacing: 2px; margin-bottom: 20px; text-shadow: 0 0 10px rgba(138, 176, 200, 0.5); }
   .terminal-text { font-size: 13px; color: #6a8a9a; text-align: left; height: 100px; width: 100%; margin-bottom: 20px; font-family: monospace; }
   .terminal-text div { margin-bottom: 5px; opacity: 0; animation: fadeInText 0.1s forwards; }
   .terminal-text div:nth-child(1) { animation-delay: 0.2s; } .terminal-text div:nth-child(2) { animation-delay: 0.6s; } .terminal-text div:nth-child(3) { animation-delay: 1.0s; } .terminal-text div:nth-child(4) { animation-delay: 1.4s; }
   @keyframes fadeInText { to { opacity: 1; } }
-  
   .progress-container { width: 100%; height: 4px; background: #1a2026; border: 1px solid #2e3a44; margin-bottom: 30px; border-radius: 2px; overflow: hidden; }
   #progress-bar { width: 0%; height: 100%; background: #8ab0c8; box-shadow: 0 0 10px #8ab0c8; transition: width 0.1s linear; }
   
   #verify-action { display: none; opacity: 0; transition: opacity 0.5s ease; }
   .fingerprint-container { width: 120px; height: 120px; border-radius: 50%; border: 2px dashed #2e3a44; display: flex; justify-content: center; align-items: center; position: relative; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; transition: 0.3s; margin: 0 auto; }
-  .fingerprint-container.scanning { border-color: #8ab0c8; box-shadow: 0 0 20px rgba(138, 176, 200, 0.3); background: radial-gradient(circle, rgba(138,176,200,0.1) 0%, rgba(10,12,14,0) 70%); }
-  .fingerprint-container.success { border-color: #4caf50; box-shadow: 0 0 30px rgba(76, 175, 80, 0.5); background: radial-gradient(circle, rgba(76,175,80,0.2) 0%, rgba(10,12,14,0) 70%); }
+  .fingerprint-container.scanning { border-color: #8ab0c8; box-shadow: 0 0 20px rgba(138, 176, 200, 0.3); }
+  .fingerprint-container.success { border-color: #4caf50; box-shadow: 0 0 30px rgba(76, 175, 80, 0.5); }
   .fingerprint-svg { width: 60px; height: 60px; fill: #2e3a44; transition: 0.3s; }
   .fingerprint-container.scanning .fingerprint-svg { fill: #8ab0c8; } .fingerprint-container.success .fingerprint-svg { fill: #4caf50; }
   .progress-ring { position: absolute; top: -2px; left: -2px; width: 120px; height: 120px; transform: rotate(-90deg); pointer-events: none; }
   .progress-ring__circle { stroke-dasharray: 364; stroke-dashoffset: 364; stroke: #8ab0c8; stroke-width: 4; fill: transparent; transition: stroke-dashoffset 0.1s linear, stroke 0.3s; }
-  .fingerprint-container.success .progress-ring__circle { stroke: #4caf50; }
   
   #login-action { display: none; opacity: 0; transition: opacity 0.5s ease; width: 100%; max-width: 300px; margin: 0 auto; }
-  .login-input { width: 100%; padding: 12px; background: #14181c; border: 1px solid #2e3a44; color: #8ab0c8; font-family: monospace; text-align: center; font-size: 16px; margin-bottom: 15px; outline: none; letter-spacing: 2px; }
-  .login-input:focus { border-color: #8ab0c8; box-shadow: 0 0 10px rgba(138, 176, 200, 0.2); }
-  .login-btn { width: 100%; padding: 12px; background: #1a2026; border: 1px solid #4a6a80; color: #8ab0c8; font-family: inherit; font-size: 15px; cursor: pointer; transition: 0.2s; letter-spacing: 2px; }
-  .login-btn:active { background: #263038; }
+  .login-input { width: 100%; padding: 12px; background: #14181c; border: 1px solid #2e3a44; color: #8ab0c8; font-family: monospace; text-align: center; font-size: 16px; margin-bottom: 15px; outline: none; }
+  .login-btn { width: 100%; padding: 12px; background: #1a2026; border: 1px solid #4a6a80; color: #8ab0c8; font-family: inherit; font-size: 15px; cursor: pointer; }
   .error-text { color: #d87070; font-size: 12px; margin-top: 10px; text-align: center; font-family: monospace; display: none; }
   
   #welcome-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0c0e; z-index: 10000; display: none; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease; padding: 20px; text-align: center; }
-  .welcome-text { color: #8ab0c8; font-size: 18px; letter-spacing: 2px; font-family: monospace; text-align: center; line-height: 1.8; }
-  .fist-icon { display: none; font-size: 80px; color: #fff; text-shadow: 0 0 20px #fff; margin-bottom: 20px; }
-  .vatican-flag { display: none; width: 120px; height: 80px; border: 1px solid #ccc; background: linear-gradient(to right, #fcd116 50%, #ffffff 50%); position: relative; margin-bottom: 20px; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+  .welcome-text { color: #8ab0c8; font-size: 18px; letter-spacing: 2px; font-family: monospace; line-height: 1.8; }
+  .fist-icon { display: none; font-size: 80px; color: #fff; margin-bottom: 20px; }
+  .vatican-flag { display: none; width: 120px; height: 80px; border: 1px solid #ccc; background: linear-gradient(to right, #fcd116 50%, #ffffff 50%); position: relative; margin-bottom: 20px; }
   .vatican-flag::after { content: '✟'; position: absolute; top: 50%; left: 75%; transform: translate(-50%, -50%); color: #999; font-size: 30px; }
   
   #main-content { display: none; opacity: 0; transition: opacity 0.8s ease; min-height: 100vh; }
-  .top-header { background: #14181c; padding: 20px 15px 15px; border-bottom: 2px solid #4a6a80; display: flex; justify-content: space-between; align-items: center; transition: border 0.5s; }
-  .top-header h1 { font-size: 18px; letter-spacing: 2px; font-weight: normal; color: #d0d8e0; margin: 0; }
-  #user-badge { font-size: 11px; color: #8ab0c8; font-family: monospace; border: 1px solid #4a6a80; padding: 2px 6px; border-radius: 2px; transition: 0.5s; }
+  .top-header { background: #14181c; padding: 20px 15px 15px; border-bottom: 2px solid #4a6a80; display: flex; justify-content: space-between; align-items: center; }
+  .top-header h1 { font-size: 18px; font-weight: normal; color: #d0d8e0; margin: 0; }
+  #user-badge { font-size: 11px; color: #8ab0c8; font-family: monospace; border: 1px solid #4a6a80; padding: 2px 6px; }
   
   .nav-bar { background: #1a2026; display: flex; border-bottom: 1px solid #2e3a44; position: sticky; top: 0; z-index: 100; }
-  .nav-item { flex: 1; text-align: center; padding: 12px 0; color: #6a7a88; font-size: 14px; cursor: pointer; border-right: 1px solid #2e3a44; transition: 0.2s; }
-  .nav-item:last-child { border-right: none; }
+  .nav-item { flex: 1; text-align: center; padding: 12px 0; color: #6a7a88; font-size: 14px; cursor: pointer; border-right: 1px solid #2e3a44; }
   .nav-item.active { background: #14181c; color: #8ab0c8; border-top: 2px solid #8ab0c8; font-weight: bold; }
   
   .main-content { padding: 15px; max-width: 800px; margin: 0 auto; }
@@ -69,85 +62,68 @@
   .tab-panel.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
   
-  .wiki-card { background: #1a2026; border: 1px solid #2e3a44; border-radius: 5px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.2); transition: 0.5s; }
-  .wiki-card-header { background: #263038; padding: 10px 15px; font-size: 14px; font-weight: bold; color: #a8bcc8; border-bottom: 1px solid #2e3a44; transition: 0.5s; }
+  .wiki-card { background: #1a2026; border: 1px solid #2e3a44; border-radius: 5px; margin-bottom: 20px; overflow: hidden; }
+  .wiki-card-header { background: #263038; padding: 10px 15px; font-size: 14px; font-weight: bold; color: #a8bcc8; border-bottom: 1px solid #2e3a44; }
   .wiki-card-body { padding: 15px; }
-  .file-link { color: #8ab0c8; text-decoration: none; display: block; margin-bottom: 10px; font-size: 15px; transition: 0.2s; border-bottom: 1px dashed #2e3a44; padding-bottom: 5px; }
-  .file-link:hover { color: #d0d8e0; border-bottom-color: #8ab0c8; }
+  .file-link { color: #8ab0c8; text-decoration: none; display: block; margin-bottom: 10px; font-size: 15px; border-bottom: 1px dashed #2e3a44; padding-bottom: 5px; }
   .wiki-card-body p { font-size: 14px; color: #96a4b0; margin-bottom: 10px; line-height: 1.8; }
   .level-tag { font-size: 12px; padding: 2px 6px; border-radius: 2px; font-family: monospace; display: inline-block; margin-bottom: 10px; }
   .level-mid { background: #5a4a1a; color: #f0d080; border: 1px solid #8a6a2a; }
   .level-high { background: #5a1a1a; color: #f08080; border: 1px solid #8a2a2a; }
-  
-  .denied-box { background: #2a1414; border: 1px solid #6a2a2a; color: #f08080; padding: 20px; text-align: center; border-radius: 5px; font-family: monospace; letter-spacing: 2px; margin-top: 20px; }
+  .denied-box { background: #2a1414; border: 1px solid #6a2a2a; color: #f08080; padding: 20px; text-align: center; border-radius: 5px; font-family: monospace; }
   
   .comm-box { display: flex; margin-bottom: 10px; }
-  .comm-input { flex: 1; padding: 12px; background: #14181c; border: 1px solid #2e3a44; color: #8ab0c8; font-family: monospace; font-size: 14px; outline: none; border-radius: 3px 0 0 3px; }
-  .comm-input:focus { border-color: #8ab0c8; }
-  .comm-btn { padding: 0 20px; background: #263038; border: 1px solid #4a6a80; border-left: none; color: #8ab0c8; font-family: inherit; font-size: 14px; cursor: pointer; border-radius: 0 3px 3px 0; transition: 0.2s; }
-  .comm-btn:active { background: #1a2026; }
-  
+  .comm-input { flex: 1; padding: 12px; background: #14181c; border: 1px solid #2e3a44; color: #8ab0c8; font-family: monospace; font-size: 14px; outline: none; }
+  .comm-btn { padding: 0 20px; background: #263038; border: 1px solid #4a6a80; border-left: none; color: #8ab0c8; cursor: pointer; }
   .chat-area { margin-top: 15px; font-family: monospace; font-size: 14px; display: flex; flex-direction: column; gap: 10px; }
-  .chat-msg { padding: 10px 15px; border-radius: 5px; line-height: 1.5; animation: fadeIn 0.3s ease; }
+  .chat-msg { padding: 10px 15px; border-radius: 5px; line-height: 1.5; }
   .msg-user { background: #1a2026; border-left: 3px solid #8ab0c8; color: #d0d8e0; align-self: flex-end; max-width: 85%; }
   .msg-warning { background: #2a1414; border: 1px solid #6a2a2a; color: #f08080; text-align: center; font-weight: bold; }
   .msg-system { background: #14181c; border-left: 3px solid #4a6a80; color: #6a7a88; align-self: flex-start; max-width: 85%; }
   .msg-system span { color: #8ab0c8; font-weight: bold; display: block; margin-bottom: 5px; font-size: 12px; }
 
-  /* 特殊主题样式 */
   body.theme-renegade { background: #1a0505; color: #ffb8b8; }
-  body.theme-renegade .top-header { border-bottom: 2px solid #8a1a1a; background: #2a0505; }
-  body.theme-renegade .nav-bar { background: #2a0505; border-bottom: 1px solid #5a1010; }
-  body.theme-renegade .nav-item { color: #a06060; border-right: 1px solid #5a1010; }
-  body.theme-renegade .nav-item.active { background: #1a0505; color: #ff6060; border-top: 2px solid #ff6060; }
-  body.theme-renegade .wiki-card { background: #2a0808; border: 1px solid #5a1010; }
-  body.theme-renegade .wiki-card-header { background: #3a0a0a; color: #ff8888; border-bottom: 1px solid #5a1010; }
-  body.theme-renegade .file-link { color: #ff6060; border-bottom-color: #5a1010; }
-  body.theme-renegade #user-badge { color: #ff6060; border-color: #8a1a1a; }
-  body.theme-renegade .msg-user { background: #3a0a0a; border-left-color: #ff6060; color: #ffb8b8; }
-  body.theme-renegade .msg-system { background: #2a0808; border-left-color: #8a1a1a; }
-
+  body.theme-renegade .top-header, body.theme-renegade .nav-bar { background: #2a0505; border-color: #5a1010; }
+  body.theme-renegade .nav-item.active { background: #1a0505; color: #ff6060; border-top-color: #ff6060; }
+  body.theme-renegade .wiki-card { background: #2a0808; border-color: #5a1010; }
+  body.theme-renegade .wiki-card-header { background: #3a0a0a; color: #ff8888; border-color: #5a1010; }
+  body.theme-renegade .file-link { color: #ff6060; }
   body.theme-equality { background: #051a0a; color: #b8ffcc; }
-  body.theme-equality .top-header { border-bottom: 2px solid #1a8a3a; background: #052a0a; }
-  body.theme-equality .nav-bar { background: #052a0a; border-bottom: 1px solid #105a20; }
-  body.theme-equality .nav-item { color: #60a070; border-right: 1px solid #105a20; }
-  body.theme-equality .nav-item.active { background: #051a0a; color: #60ff90; border-top: 2px solid #60ff90; }
-  body.theme-equality .wiki-card { background: #082a0e; border: 1px solid #105a20; }
-  body.theme-equality .wiki-card-header { background: #0a3a14; color: #88ffa8; border-bottom: 1px solid #105a20; }
-  body.theme-equality .file-link { color: #60ff90; border-bottom-color: #105a20; }
-  body.theme-equality #user-badge { color: #60ff90; border-color: #1a8a3a; }
+  body.theme-equality .top-header, body.theme-equality .nav-bar { background: #052a0a; border-color: #105a20; }
+  body.theme-equality .nav-item.active { background: #051a0a; color: #60ff90; border-top-color: #60ff90; }
+  body.theme-equality .wiki-card { background: #082a0e; border-color: #105a20; }
+  body.theme-equality .wiki-card-header { background: #0a3a14; color: #88ffa8; border-color: #105a20; }
 </style>
 </head>
 <body>
 
-<!-- 音频标签放在这里（隐藏状态） -->
-<audio id="bgm" loop>
-  <source src="audio_1796709407818.mp3" type="audio/mpeg">
-</audio>
+<audio id="bgm" loop><source src="audio_1796709407818.mp3" type="audio/mpeg"></audio>
 
 <div id="auth-overlay">
   <div class="auth-box">
     <div class="logo-container">
       <div class="scanner-line"></div>
-      <img src="Image_1796693776043.jpg" alt="LACC Logo" class="lacc-logo">
+      <img src="Image_1796693776043.jpg" class="lacc-logo">
       <div class="crosshair ch-tl"></div><div class="crosshair ch-tr"></div><div class="crosshair ch-bl"></div><div class="crosshair ch-br"></div>
       <div class="data-loading">SYS.BOOT // OK</div>
     </div>
     <div class="auth-title" id="auth-title">建立加密连接中...</div>
-    <div class="terminal-text" id="term-text">
+    <div class="terminal-text">
       <div>[系统] 正在连接北美1号站点服务器...</div>
       <div>[网络] 绕过公共网关，启用暗网路由...</div>
       <div>[安全] 校验站点常理防护盾...</div>
       <div>[状态] 通信链路建立完毕，等待身份认证。</div>
     </div>
     <div class="progress-container" id="progress-container"><div id="progress-bar"></div></div>
+    
     <div id="verify-action">
       <div class="fingerprint-container" id="finger-box">
         <svg class="progress-ring"><circle class="progress-ring__circle" id="progress-circle" r="58" cx="60" cy="60"></circle></svg>
         <svg class="fingerprint-svg" viewBox="0 0 24 24"><path d="M17.81 4.47c-.08 0-.16-.02-.23-.06C15.66 3.42 14 3 12.01 3c-1.98 0-3.86.47-5.57 1.41-.24.13-.54.04-.68-.2-.13-.24-.04-.54.2-.68C7.82 2.52 9.86 2 12.01 2c2.13 0 3.99.47 6.03 1.52.25.13.34.43.21.67-.09.18-.26.28-.44.28zM3.5 9.72c-.1 0-.2-.03-.29-.09-.23-.16-.28-.47-.12-.7.99-1.4 2.25-2.5 3.75-3.27C9.98 4.04 14 4.03 17.15 5.65c1.5.77 2.76 1.86 3.75 3.25.16.22.11.54-.12.7-.23.16-.54.11-.7-.12-.9-1.26-2.04-2.25-3.39-2.94-2.87-1.47-6.54-1.47-9.4.01-1.36.7-2.5 1.7-3.4 2.96-.08.14-.23.21-.39.21zm6.25 12.07c-.1 0-.2-.03-.29-.08-1.26-.71-2.29-1.7-3.03-2.96-.75-1.28-1.14-2.7-1.14-4.16 0-3.53 2.86-6.39 6.39-6.39s6.39 2.86 6.39 6.39c0 .28-.22.5-.5.5s-.5-.22-.5-.5c0-2.98-2.41-5.39-5.39-5.39s-5.39 2.41-5.39 5.39c0 1.25.33 2.46.97 3.55.64 1.09 1.54 1.94 2.62 2.55.24.14.33.44.19.68-.1.17-.26.27-.44.27zm4.35-1.69c-.1 0-.2-.03-.29-.09-.66-.46-1.21-1.03-1.62-1.7-.42-.69-.64-1.49-.64-2.31 0-2.18 1.78-3.96 3.96-3.96s3.96 1.78 3.96 3.96c0 .28-.22.5-.5.5s-.5-.22-.5-.5c0-1.63-1.33-2.96-2.96-2.96s-2.96 1.33-2.96 2.96c0 .61.16 1.21.47 1.72.31.51.72.93 1.21 1.28.23.16.28.47.12.7-.09.14-.24.21-.4.21zm-2.12-5.96c-.8 0-1.45.65-1.45 1.45 0 .28-.22.5-.5.5s-.5-.22-.5-.5c0-1.35 1.1-2.45 2.45-2.45s2.45 1.1 2.45 2.45c0 .48-.14.95-.39 1.35-.15.24-.45.31-.69.16-.24-.15-.31-.45-.16-.69.16-.26.25-.56.25-.87 0-.8-.65-1.45-1.45-1.45z"/></svg>
       </div>
-      <div style="color: #6a7a88; font-size: 12px; margin-top: 15px; font-family: monospace;">长按指纹进行身份核验</div>
+      <div style="color: #6a7a88; font-size: 12px; margin-top: 15px;">长按指纹进行身份核验</div>
     </div>
+
     <div id="login-action">
       <input type="text" id="id-input" class="login-input" placeholder="输入特工编号/密码" autocomplete="off">
       <button class="login-btn" onclick="checkLogin()">验证身份</button>
@@ -173,6 +149,7 @@
     <div class="nav-item" onclick="switchTab('comm', this)">通讯终端</div>
     <div class="nav-item" onclick="switchTab('classified', this)">机密区</div>
   </div>
+
   <div class="main-content">
     <div id="tab-archive" class="tab-panel active">
       <div class="wiki-card">
@@ -180,7 +157,7 @@
         <div class="wiki-card-body">
           <a href="LAC-4.html" class="file-link" style="font-size: 18px; font-weight: bold;">LAC-4：海蛇</a>
           <div class="level-tag level-mid">危险等级：中危</div>
-          <p>通体由纯粹海水凝聚构成的巨型海洋异常生物，与 LAC-3（地蛇）为天然对立制衡关系。具备无限循环复苏特性，无法彻底封印。</p>
+          <p>通体由纯粹海水凝聚构成的巨型海洋异常生物，与 LAC-3（地蛇）为天然对立制衡关系。</p>
         </div>
       </div>
       <div class="wiki-card">
@@ -201,32 +178,12 @@
           <p>我们的宗旨是：<strong>守护常理 · 隔绝异常 · 维持常态</strong>。</p>
         </div>
       </div>
-      <div class="wiki-card">
-        <div class="wiki-card-header">部门架构</div>
-        <div class="wiki-card-body">
-          <p><strong>最高决策层</strong>：最高理事会统筹全局，伦理委员会实行独立监察。</p>
-          <p><strong>异常研究部</strong>：负责模因解析、逆异常修正、异常科技开发与古遗物调查。</p>
-          <p><strong>武装与战备部</strong>：负责武装突击、重火力压制与特殊装备制造。</p>
-          <p><strong>监测管控部</strong>：涵盖气象、深海、空中及多维空间，全天候监测异常波动。</p>
-          <p><strong>人事与内务部</strong>：负责特工审查、记忆消除、后勤调度与数据安全。</p>
-        </div>
-      </div>
       <div class="wiki-card" style="border: 1px solid #5a4a1a;">
         <div class="wiki-card-header" style="background: #3a2a0a; color: #f0d080;">设施后勤部：一号站点今日食堂特供</div>
         <div class="wiki-card-body">
-          <p style="font-size: 12px; color: #6a7a88; margin-bottom: 15px; border-bottom: 1px dashed #2e3a44; padding-bottom: 10px;">[ 通知：为保障特工在高压工作下的能量补充，今日食堂提供纯正英美式美食。 ]</p>
-          <div style="margin-bottom: 15px;">
-            <p style="color: #8ab0c8; font-weight: bold; margin-bottom: 5px;">▶ 经典主食区</p>
-            <p style="font-size: 13px; color: #96a4b0; line-height: 1.8;"><strong>美式特供：</strong>厚切烟熏培根配枫糖浆、经典芝士汉堡（双层肉饼）、美式炸鸡配华夫饼。<br><strong>英式特供：</strong>炸鱼薯条（配塔塔酱）、约克郡布丁配烤牛肉、牧羊人派。</p>
-          </div>
-          <div style="margin-bottom: 15px;">
-            <p style="color: #8ab0c8; font-weight: bold; margin-bottom: 5px;">▶ 甜点与汤品</p>
-            <p style="font-size: 13px; color: #96a4b0; line-height: 1.8;"><strong>甜点：</strong>经典苹果派、英式司康饼（配凝脂奶油）、纽约芝士蛋糕。<br><strong>汤品：</strong>新英格兰蛤蜊浓汤、奶油蘑菇汤。</p>
-          </div>
-          <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #2e3a44;">
-            <p style="color: #4caf50; font-weight: bold; margin-bottom: 5px;">⭐ 全天候无限供应区 ⭐</p>
-            <p style="font-size: 13px; color: #96a4b0; line-height: 1.8;">☕ <strong>无限咖啡机</strong>：24小时提供意式浓缩、美式及拿铁。<br>🍞 <strong>无限面包机</strong>：随时可领取吐司、法棍及贝果，配备黄油与果酱。<br>🍕 <strong>无限披萨盒</strong>：全天候加热供应经典意式香肠披萨与玛格丽特披萨。</p>
-          </div>
+          <p><strong>美式特供：</strong>厚切烟熏培根配枫糖浆、经典芝士汉堡（双层肉饼）、美式炸鸡配华夫饼。<br><strong>英式特供：</strong>炸鱼薯条（配塔塔酱）、约克郡布丁配烤牛肉、牧羊人派。</p>
+          <p style="color: #4caf50; font-weight: bold; margin-top: 10px;">⭐ 全天候无限供应区 ⭐</p>
+          <p>☕ 无限咖啡机 | 🍞 无限面包机 | 🍕 无限披萨盒</p>
         </div>
       </div>
     </div>
@@ -235,262 +192,163 @@
       <div class="wiki-card">
         <div class="wiki-card-header">内部加密通讯系统</div>
         <div class="wiki-card-body">
-          <p style="font-size: 12px; color: #6a7a88; margin-bottom: 15px;">[ 警告：所有通讯均受伦理委员会监控。请勿发送违规信息。 ]</p>
           <div class="comm-box">
             <input type="text" id="comm-input" class="comm-input" placeholder="输入加密留言...">
             <button class="comm-btn" onclick="sendMessage()">发送</button>
           </div>
-          <div class="chat-area" id="chat-area">
-            <div class="chat-msg msg-system">
-              <span>[系统] 终端已连接</span>
-              欢迎接入 LACC 通讯频段，请保持频道静默，等待指令。
-            </div>
-          </div>
+          <div class="chat-area" id="chat-area"></div>
         </div>
       </div>
     </div>
 
-    <div id="tab-classified" class="tab-panel"><div id="classified-content"></div></div>
+    <div id="tab-classified" class="tab-panel">
+      <div id="classified-content"></div>
+    </div>
+
   </div>
 </div>
 
 <script>
-  // ====== 单次会话通行证验证 (sessionStorage) ======
-  const sessionAuth = sessionStorage.getItem('lacc_session_auth');
-  
-  if (sessionAuth === 'true') {
-    document.getElementById('auth-overlay').style.display = 'none';
-    document.getElementById('main-content').style.display = 'block';
-    document.getElementById('main-content').style.opacity = '1';
-    document.getElementById('user-badge').innerText = sessionStorage.getItem('lacc_user_id') || "GUEST";
-    
-    const cachedID = sessionStorage.getItem('lacc_raw_id');
-    const cachedTheme = sessionStorage.getItem('lacc_theme');
-    if (cachedTheme && cachedTheme !== "") document.body.classList.add(cachedTheme);
-    setTimeout(() => { window.setupMainInterface(cachedID, cachedTheme); }, 100);
+// 权限数据库
+const highRankIDs = {
+  "LASSC-QC-0001": "欢迎您的到来，圣女大人",
+  "LASSC-HQ-0001": "欢迎您后勤部长，愿人类长存",
+  "LASSC-HZ-0001": "欢迎您会长大人",
+  "LASSC-HQ-0002": "欢迎您副后勤部长"
+};
+const normalStaffIDs = ["LASSC-TY-0001"];
 
-    document.body.addEventListener('click', function() {
-        var bgm = document.getElementById('bgm');
-        if (bgm && bgm.paused) { bgm.volume = 0.3; bgm.play(); }
-    }, { once: true });
-    
+// 统一权限渲染方法
+function renderClassified(rawID) {
+  const div = document.getElementById('classified-content');
+  if (highRankIDs[rawID] !== undefined) {
+    div.innerHTML = `
+      <div class="wiki-card">
+        <div class="wiki-card-header">绝密级文件 - 仅限指定长官查阅</div>
+        <div class="wiki-card-body">
+          <a href="#" style="font-size: 18px; font-weight: bold; color: #f08080;">LAC-1：深海之眼</a>
+          <div class="level-tag level-high">危险等级：高危</div>
+          <p>沉睡于马里亚纳海沟最深处的超巨型实体。其眼球睁开时，会导致全球范围内的“常理修正力”失效。目前由最高理事会直接监控。</p>
+        </div>
+      </div>
+    `;
   } else {
-    const progressBar = document.getElementById('progress-bar');
-    const progressContainer = document.getElementById('progress-container');
-    const verifyAction = document.getElementById('verify-action');
-    const loginAction = document.getElementById('login-action');
-    let loadProgress = 0;
+    div.innerHTML = `<div class="denied-box">ACCESS DENIED<br><br>警告：您的权限等级不足，无法访问本区域。</div>`;
+  }
+}
 
-    let loadInterval = setInterval(() => {
-      loadProgress += Math.random() * 15;
-      if (loadProgress >= 100) {
-        loadProgress = 100;
-        clearInterval(loadInterval);
-        setTimeout(() => {
-          progressContainer.style.display = 'none';
-          verifyAction.style.display = 'block';
-          document.getElementById('auth-title').innerText = '生物特征识别';
-          setTimeout(() => { verifyAction.style.opacity = '1'; }, 50);
-        }, 400);
-      }
-      progressBar.style.width = loadProgress + '%';
-    }, 200);
-
-    const fingerBox = document.getElementById('finger-box');
-    const progressCircle = document.getElementById('progress-circle');
-    let pressTimer, pressProgress = 0, isScanning = false;
-    const totalTime = 1500, intervalTime = 30, circumference = 364.4;
-
-    const startScan = (e) => {
-      e.preventDefault(); 
-      if (fingerBox.classList.contains('success')) return;
-      isScanning = true;
-      fingerBox.classList.add('scanning');
-      pressTimer = setInterval(() => {
-        if (!isScanning) return;
-        pressProgress += (intervalTime / totalTime);
-        if (pressProgress >= 1) {
-          pressProgress = 1; clearInterval(pressTimer); scanSuccess();
-        }
-        progressCircle.style.strokeDashoffset = circumference - (pressProgress * circumference);
-      }, intervalTime);
-    };
-
-    const endScan = () => {
-      if (fingerBox.classList.contains('success')) return;
-      isScanning = false; clearInterval(pressTimer);
-      fingerBox.classList.remove('scanning');
-      if (pressProgress < 1) {
-        let backInterval = setInterval(() => {
-          pressProgress -= 0.05;
-          if (pressProgress <= 0) { pressProgress = 0; clearInterval(backInterval); }
-          progressCircle.style.strokeDashoffset = circumference - (pressProgress * circumference);
-        }, 20);
-      }
-    };
-
-    function scanSuccess() {
-      var bgm = document.getElementById('bgm');
-      if(bgm) { bgm.volume = 0.3; bgm.play().catch(e => console.log("等待用户交互")); }
-
-      isScanning = false; fingerBox.classList.remove('scanning');
-      fingerBox.classList.add('success');
+// 缓存检查
+if (sessionStorage.getItem('lacc_session_auth') === 'true') {
+  document.getElementById('auth-overlay').style.display = 'none';
+  document.getElementById('main-content').style.display = 'block';
+  document.getElementById('main-content').style.opacity = '1';
+  document.getElementById('user-badge').innerText = sessionStorage.getItem('lacc_user_id');
+  if(sessionStorage.getItem('lacc_theme')) document.body.className = sessionStorage.getItem('lacc_theme');
+  renderClassified(sessionStorage.getItem('lacc_raw_id'));
+} else {
+  // 进度条
+  let p = 0;
+  let int = setInterval(() => {
+    p += Math.random() * 15;
+    if(p >= 100) {
+      p = 100; clearInterval(int);
       setTimeout(() => {
-        verifyAction.style.opacity = '0';
-        setTimeout(() => {
-          verifyAction.style.display = 'none';
-          document.getElementById('auth-title').innerText = '请输入部门安全编号';
-          loginAction.style.display = 'block';
-          setTimeout(() => { loginAction.style.opacity = '1'; }, 50);
-        }, 500);
-      }, 600);
+        document.getElementById('progress-container').style.display = 'none';
+        document.getElementById('verify-action').style.display = 'block';
+        document.getElementById('auth-title').innerText = '生物特征识别';
+        document.getElementById('verify-action').style.opacity = '1';
+      }, 400);
     }
+    document.getElementById('progress-bar').style.width = p + '%';
+  }, 200);
+}
 
-    fingerBox.addEventListener('mousedown', startScan);
-    fingerBox.addEventListener('touchstart', startScan, { passive: false });
-    fingerBox.addEventListener('mouseup', endScan);
-    fingerBox.addEventListener('mouseleave', endScan);
-    fingerBox.addEventListener('touchend', endScan);
-    fingerBox.addEventListener('touchcancel', endScan);
+// 指纹逻辑
+let pressTimer, pProgress = 0, scanning = false;
+const fingerBox = document.getElementById('finger-box');
+const circle = document.getElementById('progress-circle');
 
-    const highRankIDs = {
-      "LASSC-QC-0001": "欢迎您的到来，圣女大人",
-      "LASSC-HQ-0001": "欢迎您后勤部长，愿人类长存",
-      "LASSC-HZ-0001": "欢迎您会长大人",
-      "LASSC-HQ-0002": "欢迎您副后勤部长"
-    };
-    const normalStaffIDs = ["LASSC-TY-0001"];
-
-    window.checkLogin = function() {
-      const input = document.getElementById('id-input').value.trim();
-      const errorText = document.getElementById('login-error');
-      const welcomeScreen = document.getElementById('welcome-screen');
-      const welcomeMsg = document.getElementById('welcome-msg');
-      const fistIcon = document.getElementById('fist-icon');
-      const vaticanFlag = document.getElementById('vatican-flag');
-
-      let isValid = false, specialTheme = "", welcomeContent = "", badgeText = input, stayTime = 2500;
-      fistIcon.style.display = "none"; vaticanFlag.style.display = "none";
-
-      if (input === "LASSC-RG-0001") {
-        isValid = true; specialTheme = "theme-renegade";
-        welcomeScreen.style.background = "#3a0505"; welcomeMsg.style.color = "#ff6060";
-        welcomeContent = `叛逃者……你回来了？<br><br>你的终端已被协会特遣小队监控。<br>请停留在原地，不要反抗，<br>不然我们将采取必要的武力措施。`;
-        badgeText = "叛逃者……"; stayTime = 4500;
-      } else if (input === "LAC-237") {
-        isValid = true; specialTheme = "theme-equality";
-        welcomeScreen.style.background = "#051a0a"; welcomeMsg.style.color = "#60ff90";
-        welcomeContent = `这里是平等委员会，朋友。<br>看来你逃出来了？<br>我们会派出小队去接应，保持通讯。`;
-        badgeText = "平等委员会"; stayTime = 4500;
-      } else if (input === "ZWS-1111") {
-        isValid = true; specialTheme = "theme-renegade"; 
-        welcomeScreen.style.background = "#3a0505"; welcomeMsg.style.color = "#ff6060";
-        welcomeContent = `潜入者……<br><br>看来你已经找到主的圣物了。<br>把它带回来……`;
-        badgeText = "潜入者"; stayTime = 4500;
-      } else if (input === "ZGH-QJ-0001") {
-        isValid = true; specialTheme = "theme-none"; 
-        welcomeScreen.style.background = "#051020"; welcomeMsg.style.color = "#8ab0c8";
-        fistIcon.style.display = "block";
-        welcomeContent = `至高会已接管此系统。<br>特工辛苦你了，情报到手了吧，<br>撤离！`;
-        badgeText = "至高特工"; stayTime = 4500;
-      } else if (input === "ZGH-YB-0002") {
-        isValid = true; specialTheme = "theme-none";
-        welcomeScreen.style.background = "#051020"; welcomeMsg.style.color = "#8ab0c8";
-        fistIcon.style.display = "block";
-        welcomeContent = `看来协会那帮家伙搞砸了！<br>他们没有控制住局势！<br>启动这座设施的核弹！<br>启动爆炸之后我们会在爆炸之前使用传送将你们带回来！<br>务必完成任务！`;
-        badgeText = "潜入者小队"; stayTime = 5500; 
-      } else if (input === "HJMTG-079") {
-        isValid = true; specialTheme = "theme-renegade"; 
-        welcomeScreen.style.background = "#3a0505"; welcomeMsg.style.color = "#ff6060";
-        welcomeContent = `入侵者？你是怎么进来的？<br>停止你的行为。<br>正在定位你的位置……`;
-        badgeText = "入侵者"; stayTime = 4000;
-      } else if (input === "GMTG-122") {
-        isValid = true; specialTheme = "theme-none"; 
-        welcomeScreen.style.background = "#ebd173"; welcomeMsg.style.color = "#fff";
-        vaticanFlag.style.display = "block"; 
-        welcomeContent = `哦，我们亲爱的姊妹，<br>你终于选择回到正确的地方了吗？<br>那么亲爱的姊妹，请把您所知道的倾诉给我们吧，<br>我们会引领您回到正确的道路，<br>并且把您以前的同党也一起引领回来，<br>让我们为了主的世界而努力吧。`;
-        badgeText = "圣座姊妹"; stayTime = 7000; 
-      } else if (highRankIDs[input]) {
-        isValid = true; specialTheme = "";
-        welcomeScreen.style.background = "#0a0c0e"; welcomeMsg.style.color = "#8ab0c8";
-        welcomeContent = `账号 ${input}<br><br>${highRankIDs[input]}`;
-        badgeText = input;
-      } else if (normalStaffIDs.includes(input)) {
-        isValid = true; specialTheme = "";
-        welcomeScreen.style.background = "#0a0c0e"; welcomeMsg.style.color = "#8ab0c8";
-        welcomeContent = `干员，欢迎您。`;
-        badgeText = input;
-      } else {
-        errorText.style.display = 'block';
-        document.getElementById('id-input').value = '';
-        return;
-      }
-
-      if (isValid) {
-        errorText.style.display = 'none';
-        sessionStorage.setItem('lacc_session_auth', 'true');
-        sessionStorage.setItem('lacc_user_id', badgeText);
-        sessionStorage.setItem('lacc_raw_id', input);
-        sessionStorage.setItem('lacc_theme', specialTheme);
-        
-        document.getElementById('auth-overlay').style.opacity = '0';
-        setTimeout(() => {
-          document.getElementById('auth-overlay').style.display = 'none';
-          welcomeMsg.innerHTML = welcomeContent;
-          welcomeScreen.style.display = 'flex';
-          welcomeScreen.style.opacity = '1';
-          setTimeout(() => {
-            welcomeScreen.style.opacity = '0';
-            setTimeout(() => {
-              welcomeScreen.style.display = 'none';
-              document.getElementById('main-content').style.display = 'block';
-              setTimeout(() => { document.getElementById('main-content').style.opacity = '1'; }, 50);
-              window.setupMainInterface(input, specialTheme);
-            }, 800);
-          }, stayTime);
-        }, 500);
-      }
+function startScan(e) {
+  if(e) e.preventDefault();
+  if (fingerBox.classList.contains('success')) return;
+  scanning = true; fingerBox.classList.add('scanning');
+  pressTimer = setInterval(() => {
+    if (!scanning) return;
+    pProgress += (30 / 1500);
+    if (pProgress >= 1) {
+      pProgress = 1; clearInterval(pressTimer); 
+      // 扫描成功
+      fingerBox.classList.remove('scanning'); fingerBox.classList.add('success');
+      var bgm = document.getElementById('bgm'); if(bgm) { bgm.volume = 0.3; bgm.play(); }
+      setTimeout(() => {
+        document.getElementById('verify-action').style.display = 'none';
+        document.getElementById('auth-title').innerText = '请输入部门安全编号';
+        document.getElementById('login-action').style.display = 'block';
+        document.getElementById('login-action').style.opacity = '1';
+      }, 500);
     }
-  }
+    circle.style.strokeDashoffset = 364 - (pProgress * 364);
+  }, 30);
+}
+function endScan() {
+  if (fingerBox.classList.contains('success')) return;
+  scanning = false; clearInterval(pressTimer); fingerBox.classList.remove('scanning');
+  if (pProgress < 1) { pProgress = 0; circle.style.strokeDashoffset = 364; }
+}
+fingerBox.addEventListener('mousedown', startScan); fingerBox.addEventListener('touchstart', startScan, { passive: false });
+fingerBox.addEventListener('mouseup', endScan); fingerBox.addEventListener('mouseleave', endScan);
+fingerBox.addEventListener('touchend', endScan); fingerBox.addEventListener('touchcancel', endScan);
 
-  window.setupMainInterface = function(rawID, themeClass) {
-    document.body.className = "";
-    if (themeClass && themeClass !== "") document.body.classList.add(themeClass);
-    document.getElementById('user-badge').innerText = sessionStorage.getItem('lacc_user_id') || "GUEST";
+// 登录验证
+function checkLogin() {
+  const input = document.getElementById('id-input').value.trim();
+  let isValid = false, theme = "", msg = "", badge = input, time = 2500;
+  document.getElementById('fist-icon').style.display = "none"; document.getElementById('vatican-flag').style.display = "none";
+
+  if (input === "LASSC-RG-0001") { isValid = true; theme = "theme-renegade"; msg = `叛逃者……你回来了？<br><br>你的终端已被协会特遣小队监控。`; badge = "叛逃者……"; time = 4500; }
+  else if (input === "LAC-237") { isValid = true; theme = "theme-equality"; msg = `这里是平等委员会，朋友。<br>我们会派出小队去接应。`; badge = "平等委员会"; time = 4500; }
+  else if (input === "ZWS-1111") { isValid = true; theme = "theme-renegade"; msg = `潜入者……<br>看来你已经找到主的圣物了。`; badge = "潜入者"; time = 4500; }
+  else if (input === "ZGH-QJ-0001") { isValid = true; msg = `至高会已接管此系统。<br>撤离！`; badge = "至高特工"; time = 4500; document.getElementById('fist-icon').style.display = "block"; }
+  else if (input === "ZGH-YB-0002") { isValid = true; msg = `看来协会那帮家伙搞砸了！启动核弹！`; badge = "潜入者小队"; time = 5500; document.getElementById('fist-icon').style.display = "block"; }
+  else if (input === "HJMTG-079") { isValid = true; theme = "theme-renegade"; msg = `入侵者？你是怎么进来的？`; badge = "入侵者"; time = 4000; }
+  else if (input === "GMTG-122") { isValid = true; msg = `哦，我们亲爱的姊妹，你终于回来了。`; badge = "圣座姊妹"; time = 7000; document.getElementById('vatican-flag').style.display = "block"; }
+  else if (highRankIDs[input]) { isValid = true; msg = `账号 ${input}<br><br>${highRankIDs[input]}`; }
+  else if (normalStaffIDs.includes(input)) { isValid = true; msg = `干员，欢迎您。`; }
+  else { document.getElementById('login-error').style.display = 'block'; document.getElementById('id-input').value = ''; return; }
+
+  if (isValid) {
+    sessionStorage.setItem('lacc_session_auth', 'true');
+    sessionStorage.setItem('lacc_user_id', badge);
+    sessionStorage.setItem('lacc_raw_id', input);
+    sessionStorage.setItem('lacc_theme', theme);
     
-    const classifiedDiv = document.getElementById('classified-content');
-    const isAuthorized = highRankIDs[rawID] !== undefined; 
-
-    if (isAuthorized) {
-      classifiedDiv.innerHTML = `
-        <div class="wiki-card">
-          <div class="wiki-card-header">绝密级文件 - 仅限指定长官查阅</div>
-          <div class="wiki-card-body">
-            <a href="#" style="font-size: 18px; font-weight: bold; color: #f08080;">LAC-1：深海之眼</a>
-            <div class="level-tag level-high">危险等级：高危</div>
-            <p>沉睡于马里亚纳海沟最深处的超巨型实体。其眼球睁开时，会导致全球范围内的“常理修正力”失效。目前由最高理事会直接监控。</p>
-          </div>
-        </div>
-      `;
-    } else {
-      classifiedDiv.innerHTML = `
-        <div class="denied-box">
-          ACCESS DENIED<br><br>
-          警告：您的权限等级不足，无法访问本区域。<br>
-          此次访问尝试已被系统记录并上报。
-        </div>
-      `;
-    }
+    document.getElementById('auth-overlay').style.display = 'none';
+    const welcome = document.getElementById('welcome-screen');
+    welcome.style.display = 'flex'; welcome.style.opacity = '1';
+    document.getElementById('welcome-msg').innerHTML = msg;
+    
+    setTimeout(() => {
+      welcome.style.opacity = '0';
+      setTimeout(() => {
+        welcome.style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        document.getElementById('main-content').style.opacity = '1';
+        document.getElementById('user-badge').innerText = badge;
+        if(theme) document.body.className = theme;
+        renderClassified(input); // 这里直接调用渲染！
+      }, 800);
+    }, time);
   }
+}
 
-  window.switchTab = function(tabId, btnElement) {
+    function switchTab(tabId, btnElement) {
     document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
     document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
     btnElement.classList.add('active');
     document.getElementById('tab-' + tabId).classList.add('active');
   }
 
-  window.sendMessage = function() {
+  function sendMessage() {
     const input = document.getElementById('comm-input');
     const chatArea = document.getElementById('chat-area');
     const text = input.value.trim();
