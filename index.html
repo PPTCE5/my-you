@@ -255,23 +255,22 @@
 </div>
 
 <script>
-  // ====== 缓存通行证验证 ======
-  const authExpire = localStorage.getItem('lacc_auth_expire');
-  const now = new Date().getTime();
+  // ====== 单次会话通行证验证 (sessionStorage) ======
+  const sessionAuth = sessionStorage.getItem('lacc_session_auth');
   
-  if (authExpire && now < authExpire) {
-    // 通行证未过期，直接进主界面
+  if (sessionAuth === 'true') {
+    // 标签页未关，直接进主界面
     document.getElementById('auth-overlay').style.display = 'none';
     document.getElementById('main-content').style.display = 'block';
     document.getElementById('main-content').style.opacity = '1';
-    document.getElementById('user-badge').innerText = localStorage.getItem('lacc_user_id') || "GUEST";
+    document.getElementById('user-badge').innerText = sessionStorage.getItem('lacc_user_id') || "GUEST";
     
-    const cachedID = localStorage.getItem('lacc_raw_id');
-    const cachedTheme = localStorage.getItem('lacc_theme');
+    const cachedID = sessionStorage.getItem('lacc_raw_id');
+    const cachedTheme = sessionStorage.getItem('lacc_theme');
     if (cachedTheme && cachedTheme !== "") document.body.classList.add(cachedTheme);
     setTimeout(() => { setupMainInterface(cachedID, cachedTheme); }, 100);
 
-    // 如果之前有缓存通行证，尝试恢复播放（但大部分手机不允许无交互播放，需配合点击）
+    // 恢复音乐（点击屏幕任意处触发）
     document.body.addEventListener('click', function() {
         var bgm = document.getElementById('bgm');
         if (bgm && bgm.paused) { bgm.volume = 0.3; bgm.play(); }
@@ -334,7 +333,6 @@
     };
 
     function scanSuccess() {
-      // 播放背景音乐
       var bgm = document.getElementById('bgm');
       if(bgm) { bgm.volume = 0.3; bgm.play().catch(e => console.log("等待用户交互")); }
 
@@ -358,7 +356,6 @@
     fingerBox.addEventListener('touchend', endScan);
     fingerBox.addEventListener('touchcancel', endScan);
 
-    // 全局数据库
     const highRankIDs = {
       "LASSC-QC-0001": "欢迎您的到来，圣女大人",
       "LASSC-HQ-0001": "欢迎您后勤部长，愿人类长存",
@@ -437,11 +434,11 @@
         errorText.style.display = 'none';
         currentUserID = badgeText;
 
-        // 写入本地缓存通行证（有效时间：比如 2 小时）
-        localStorage.setItem('lacc_auth_expire', new Date().getTime() + (2 * 60 * 60 * 1000));
-        localStorage.setItem('lacc_user_id', badgeText);
-        localStorage.setItem('lacc_raw_id', input);
-        localStorage.setItem('lacc_theme', specialTheme);
+        // 写入单次会话缓存
+        sessionStorage.setItem('lacc_session_auth', 'true');
+        sessionStorage.setItem('lacc_user_id', badgeText);
+        sessionStorage.setItem('lacc_raw_id', input);
+        sessionStorage.setItem('lacc_theme', specialTheme);
         
         document.getElementById('auth-overlay').style.opacity = '0';
         setTimeout(() => {
@@ -466,7 +463,7 @@
   window.setupMainInterface = function(rawID, themeClass) {
     document.body.className = "";
     if (themeClass && themeClass !== "") document.body.classList.add(themeClass);
-    document.getElementById('user-badge').innerText = localStorage.getItem('lacc_user_id') || "GUEST";
+    document.getElementById('user-badge').innerText = sessionStorage.getItem('lacc_user_id') || "GUEST";
     
     const classifiedDiv = document.getElementById('classified-content');
     const isAuthorized = highRankIDs[rawID] !== undefined; 
