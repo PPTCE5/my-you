@@ -1,3 +1,8 @@
+<script>
+  if (sessionStorage.getItem('lacc_session_auth') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
 <!DOCTYPE html>
 <html lang="zh">
 <head>
@@ -35,7 +40,7 @@
     <h2>异常物特性</h2>
     <p>一个表面印有“世界最佳员工”字样的普通陶瓷马克杯。任何倒入其中的液体（包括有毒物质或强酸），都会在3秒内自动转化为温度恒定在 52.3℃ 的纯净温开水。</p>
     <h2>收容措施</h2>
-    <p>存放于一号站点休息室。</p>
+    <p>存放于一号站点休息室。禁止研究员尝试将咖啡或奶茶倒入其中，以免造成心理创伤。目前已作为站点日常饮水机替代品广泛使用。</p>
   </div>
 </div>
 </body>
