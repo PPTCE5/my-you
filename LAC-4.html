@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAC-4 档案 - LACC</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { 
+    background: #14181c; color: #b8c2cc; font-family: "Courier New", "Songti SC", serif; 
+    line-height: 1.8; padding: 20px; min-height: 100vh;
+    /* 背景铺满极淡的图标 */
+    background-image: url('Image_1796693776043.jpg');
+    background-size: 60%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-blend-mode: soft-light;
+    position: relative;
+  }
+
+  /* 四角图标水印 */
+  .watermark {
+    position: fixed; width: 60px; height: 60px; opacity: 0.2; pointer-events: none; z-index: 0;
+    background-image: url('Image_1796693776043.jpg'); background-size: cover; mix-blend-mode: screen;
+  }
+  .wm-tl { top: 10px; left: 10px; }
+  .wm-tr { top: 10px; right: 10px; }
+  .wm-bl { bottom: 10px; left: 10px; }
+  .wm-br { bottom: 10px; right: 10px; }
+
+  .doc-container { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+  
+  .top-nav { margin-bottom: 20px; }
+  .back-btn { background: #222; color: #fff; text-decoration: none; padding: 8px 15px; border-radius: 3px; font-size: 14px; display: inline-block; border: 1px solid #4a6a80; }
+  
+  .document { 
+    background: rgba(26, 32, 38, 0.85); /* 半透明让背景图标透出来 */
+    border: 1px solid #4a6a80; padding: 30px 20px; border-radius: 5px; 
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.8); backdrop-filter: blur(2px);
+  }
+  
+  h1 { font-size: 22px; color: #8ab0c8; text-align: center; border-bottom: 2px solid #4a6a80; padding-bottom: 10px; margin-bottom: 20px; letter-spacing: 2px; }
+  
+  .info-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px; background: rgba(20,24,28,0.5); }
+  .info-table th, .info-table td { border: 1px solid #2e3a44; padding: 10px; text-align: left; }
+  .info-table th { background: #1a2026; width: 30%; color: #8ab0c8; font-weight: normal; }
+  
+  h2 { font-size: 16px; color: #d0d8e0; border-left: 4px solid #8ab0c8; padding-left: 10px; margin: 20px 0 10px 0; }
+  p { margin-bottom: 10px; font-size: 14px; color: #96a4b0; text-align: justify; }
+  
+  .quote-box { background: rgba(58,26,26,0.5); border-left: 4px solid #f08080; padding: 15px; font-style: italic; color: #f0b0b0; margin: 20px 0; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="watermark wm-tl"></div>
+<div class="watermark wm-tr"></div>
+<div class="watermark wm-bl"></div>
+<div class="watermark wm-br"></div>
+
+<div class="doc-container">
+  <div class="top-nav">
+    <a href="index.html" class="back-btn">← 返回档案库</a>
+  </div>
+
+  <div class="document">
+    <h1>LAC-4：海蛇</h1>
+    
+    <table class="info-table">
+      <tr><th>项目编号</th><td>LAC-4</td></tr>
+      <tr><th>项目等级</th><td style="color: #f0d080; font-weight: bold;">中危 (Medium)</td></tr>
+      <tr><th>收容状态</th><td>无法彻底封印，长期海域监测预警管控</td></tr>
+      <tr><th>当前状态</th><td>休眠 / 复苏周期计算中</td></tr>
+    </table>
+
+    <h2>异常物特性</h2>
+    <p>通体由纯粹海水凝聚构成的巨型海洋异常生物，生命体完全依托海洋水体成型。外来实体与普通生物进入其体内，会触发未知强制性躯体异变。与 LAC-3（地蛇）为天然对立制衡关系。</p>
+
+    <h2>行为模式</h2>
+    <p>每次苏醒后会主动毁灭一切海洋以外生命。每次现世几乎都会被地蛇直接击溃湮灭，湮灭后会在十至三十年区间内自主重塑复苏。</p>
+
+    <h2>收容措施</h2>
+    <p>具备无限循环复苏特性，无法彻底封印消灭。无有效收容手段，目前由地球深海监测部负责执行长期海域监测预警管控。</p>
+
+    <div class="quote-box">
+      [ 探员批注 ]：“时刻盯紧海面。如果海水无故沸腾，或者出现巨型漩涡，立刻启动最高级别常理防护盾，并祈求 LAC-3 能及时醒来。”
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
